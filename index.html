@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyNest Store - Everything Your Baby Needs, With Love.</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Shop premium, dermatologist-tested, 100% safe baby products. From organic baby clothes, diapers, skincare to toys & bedding. Fast delivery across India.">
+    <meta name="keywords" content="baby products, newborn essentials, organic baby clothes, safe baby skincare, baby nest store">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        babypink: {
+                            50: '#FFF0F3',
+                            100: '#FFDEE4',
+                            200: '#FFB8C6',
+                            500: '#FF6B8B',
+                            600: '#E04F6E',
+                        },
+                        skyblue: {
+                            50: '#F0F7FF',
+                            100: '#E0EFFF',
+                            200: '#BADAFF',
+                            500: '#4A90E2',
+                            600: '#357ABD',
+                        },
+                        softpurple: {
+                            50: '#FAF5FF',
+                            100: '#F3E8FF',
+                            200: '#E9D5FF',
+                            500: '#A855F7',
+                        },
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FFF9EE',
+                            200: '#FFF3D4',
+                        }
+                    },
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SweetAlert2 for beautiful alerts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFFDF9;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFDF9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB8C6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B8B;
+        }
+        /* Glowing/Soft Shadows */
+        .shadow-baby {
+            box-shadow: 0 10px 30px -10px rgba(255, 184, 198, 0.3);
+        }
+        .shadow-baby-blue {
+            box-shadow: 0 10px 30px -10px rgba(186, 218, 255, 0.3);
+        }
+        /* Page Transition */
+        .page-fade {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Cloud shape vector decorations */
+        .cloud-bg {
+            background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.6) 0%, transparent 60%),
+                              radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.6) 0%, transparent 60%);
+        }
+        @media (max-width: 640px) {
+            body { font-size: 15px; }
+            h1 { line-height: 1.08; }
+            .mobile-stack { flex-direction: column; align-items: flex-start; }
+            .mobile-full { width: 100%; }
+            .mobile-card-pad { padding: 1rem !important; }
+            .mobile-soft-radius { border-radius: 1rem !important; }
+            .mobile-product-media { height: 15rem !important; }
+            .mobile-hide-scrollbar::-webkit-scrollbar { display: none; }
+            .mobile-hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        }
+    </style>
+</head>
+<body class="text-slate-700 overflow-x-hidden antialiased">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-babypink-500 via-softpurple-500 to-skyblue-500 text-white text-center py-2 px-4 text-xs sm:text-sm font-semibold tracking-wide relative z-50">
+        <span class="inline-block animate-pulse mr-2">🎁</span> Free Delivery on Orders Above ₹999! Use Code: <span class="underline">BABY10</span> for 10% Off
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 shadow-sm border-b border-babypink-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
+                
+                <!-- Logo -->
+                <a href="#" onclick="navigateTo('home')" class="flex items-center gap-2 group shrink-0">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-babypink-100 flex items-center justify-center border-2 border-babypink-200 group-hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-baby-carriage text-babypink-500 text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-babypink-500 to-skyblue-500 tracking-tight font-poppins">BabyNest</span>
+                        <span class="block text-[10px] text-slate-400 font-semibold tracking-widest uppercase">Love & Care</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex items-center flex-1 max-w-md relative">
+                    <input type="text" id="globalSearch" placeholder="Search baby products, clothes, diapers..." 
+                           class="w-full pl-11 pr-4 py-2.5 rounded-full border border-babypink-200 focus:outline-none focus:ring-2 focus:ring-babypink-500 focus:border-transparent text-sm bg-cream-50 placeholder:text-slate-400"
+                           onkeyup="handleSearch(event)">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-babypink-400"></i>
+                    <button onclick="triggerSearch()" class="absolute right-2 px-4 py-1.5 bg-babypink-500 text-white rounded-full text-xs font-semibold hover:bg-babypink-600 transition-colors">Search</button>
+                </div>
+
+                <!-- Navigation Icons / Menu -->
+                <div class="flex items-center gap-4 sm:gap-6">
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
+                        <a href="#" onclick="navigateTo('home')" class="hover:text-babypink-500 transition-colors">Home</a>
+                        <a href="#" onclick="navigateTo('shop')" class="hover:text-babypink-500 transition-colors">Shop All</a>
+                        <a href="#" onclick="navigateTo('about')" class="hover:text-babypink-500 transition-colors">Our Story</a>
+                        <a href="#" onclick="navigateTo('faq')" class="hover:text-babypink-500 transition-colors">FAQs</a>
+                        <a href="#" onclick="navigateTo('contact')" class="hover:text-babypink-500 transition-colors">Contact</a>
+                    </nav>
+
+                    <!-- Divider -->
+                    <span class="hidden lg:block h-6 w-px bg-slate-200"></span>
+
+                    <!-- Action Icons -->
+                    <div class="flex items-center gap-2 sm:gap-4 relative">
+                        <!-- User Profile/Admin Access -->
+                        <div class="relative group">
+                            <button class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream-100 border border-babypink-200 flex items-center justify-center hover:bg-babypink-50 transition-colors">
+                                <i class="fa-regular fa-user text-slate-600"></i>
+                            </button>
+                            <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-2 hidden group-hover:block transition-all duration-200 z-50">
+                                <a href="admin.html" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-babypink-50 hover:text-babypink-600"><i class="fa-solid fa-gauge mr-2"></i>Admin Dashboard</a>
+                                <div class="border-t border-slate-100 my-1"></div>
+                                <a href="#" onclick="showLoginModal()" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-babypink-50 hover:text-babypink-600"><i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Login / Sign Up</a>
+                            </div>
+                        </div>
+
+                        <!-- Wishlist -->
+                        <button onclick="navigateTo('shop', {wishlistOnly: true})" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream-100 border border-babypink-200 flex items-center justify-center hover:bg-babypink-50 transition-colors relative">
+                            <i class="fa-regular fa-heart text-slate-600"></i>
+                            <span id="wishlist-count" class="absolute -top-1 -right-1 bg-skyblue-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                        </button>
+
+                        <!-- Cart Button -->
+                        <button onclick="navigateTo('cart')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-babypink-500 border border-babypink-500 flex items-center justify-center hover:bg-babypink-600 transition-colors relative text-white shadow-baby">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            <span id="cart-count" class="absolute -top-1 -right-1 bg-yellow-400 text-slate-800 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center animate-bounce">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden text-slate-600 hover:text-babypink-500 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-babypink-100 px-4 py-4 space-y-3">
+            <div class="relative mb-3">
+                <input type="text" id="mobileSearch" placeholder="Search..." 
+                       class="w-full pl-10 pr-4 py-2 rounded-full border border-babypink-200 focus:outline-none focus:ring-2 focus:ring-babypink-500 text-sm bg-cream-50"
+                       onkeyup="handleSearch(event)">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-babypink-400"></i>
+            </div>
+            <a href="#" onclick="toggleMobileMenu(); navigateTo('home')" class="block py-2 text-sm font-bold text-slate-600 hover:text-babypink-500">Home</a>
+            <a href="#" onclick="toggleMobileMenu(); navigateTo('shop')" class="block py-2 text-sm font-bold text-slate-600 hover:text-babypink-500">Shop All</a>
+            <a href="#" onclick="toggleMobileMenu(); navigateTo('about')" class="block py-2 text-sm font-bold text-slate-600 hover:text-babypink-500">Our Story</a>
+            <a href="#" onclick="toggleMobileMenu(); navigateTo('faq')" class="block py-2 text-sm font-bold text-slate-600 hover:text-babypink-500">FAQs</a>
+            <a href="#" onclick="toggleMobileMenu(); navigateTo('contact')" class="block py-2 text-sm font-bold text-slate-600 hover:text-babypink-500">Contact Us</a>
+            <a href="admin.html" class="block py-2 text-sm font-bold text-babypink-500"><i class="fa-solid fa-gauge mr-2"></i>Admin Dashboard</a>
+        </div>
+    </header>
+
+    <!-- CONTENT WRAPPER (DYNAMIC SINGLE PAGE RENDERING) -->
+    <main id="app-content" class="min-h-screen"></main>
+
+    <!-- TRUST BADGES SECTION (UNIVERSAL FOOTER ELEMENT) -->
+    <section class="bg-gradient-to-b from-transparent to-cream-100 py-12 border-t border-babypink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 text-center">
+                <div class="p-4 bg-white rounded-2xl shadow-baby hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-babypink-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-babypink-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">100% Safe</h4>
+                    <p class="text-xs text-slate-400 mt-1">Non-toxic materials</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl shadow-baby hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-skyblue-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-user-doctor text-skyblue-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">Derm Tested</h4>
+                    <p class="text-xs text-slate-400 mt-1">Certified gentle</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl shadow-baby hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-softpurple-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-rotate-left text-softpurple-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">Easy Returns</h4>
+                    <p class="text-xs text-slate-400 mt-1">7 days refund policy</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl shadow-baby hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-babypink-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-truck-fast text-babypink-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">Fast Delivery</h4>
+                    <p class="text-xs text-slate-400 mt-1">Across India shipping</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl shadow-baby hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-skyblue-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-credit-card text-skyblue-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">Secure Pay</h4>
+                    <p class="text-xs text-slate-400 mt-1">PCI-DSS Compliant</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl shadow-baby hover:scale-105 transition-transform">
+                    <div class="w-12 h-12 mx-auto mb-3 bg-softpurple-100 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-hand-holding-dollar text-softpurple-500 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">COD Available</h4>
+                    <p class="text-xs text-slate-400 mt-1">Pay upon delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            
+            <!-- About Section -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-babypink-500 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-baby-carriage text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white tracking-wide font-poppins">BabyNest</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                    “Everything Your Baby Needs, With Love.” Premium, safe, and pediatrician-certified products for your little bundles of joy.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-babypink-500 hover:text-white transition-all rounded-full flex items-center justify-center text-slate-400"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-babypink-500 hover:text-white transition-all rounded-full flex items-center justify-center text-slate-400"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-babypink-500 hover:text-white transition-all rounded-full flex items-center justify-center text-slate-400"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-9 h-9 bg-slate-800 hover:bg-babypink-500 hover:text-white transition-all rounded-full flex items-center justify-center text-slate-400"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-white font-bold mb-4 font-poppins text-base tracking-wide border-l-4 border-babypink-500 pl-3">Quick Links</h4>
+                <ul class="space-y-3.5 text-sm">
+                    <li><a href="#" onclick="navigateTo('home')" class="hover:text-babypink-400 transition-colors">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('shop')" class="hover:text-babypink-400 transition-colors">Shop All Products</a></li>
+                    <li><a href="#" onclick="navigateTo('about')" class="hover:text-babypink-400 transition-colors">Our Story / About Us</a></li>
+                    <li><a href="#" onclick="navigateTo('faq')" class="hover:text-babypink-400 transition-colors">FAQs & Support</a></li>
+                    <li><a href="#" onclick="navigateTo('contact')" class="hover:text-babypink-400 transition-colors">Get in Touch</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Service Policies -->
+            <div>
+                <h4 class="text-white font-bold mb-4 font-poppins text-base tracking-wide border-l-4 border-skyblue-500 pl-3">Our Policies</h4>
+                <ul class="space-y-3.5 text-sm">
+                    <li><a href="#" onclick="navigateTo('privacy')" class="hover:text-skyblue-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" onclick="navigateTo('refund')" class="hover:text-skyblue-400 transition-colors">Return & Refund Policy</a></li>
+                    <li><a href="#" onclick="navigateTo('terms')" class="hover:text-skyblue-400 transition-colors">Terms & Conditions</a></li>
+                    <li><a href="#" onclick="showTrackOrderModal()" class="hover:text-skyblue-400 transition-colors">Order Tracking</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacts Info -->
+            <div>
+                <h4 class="text-white font-bold mb-4 font-poppins text-base tracking-wide border-l-4 border-softpurple-500 pl-3">Contact Details</h4>
+                <ul class="space-y-3.5 text-sm text-slate-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-softpurple-500 shrink-0"></i>
+                        <span>BabyNest HQ, Aliganj, Lucknow, Uttar Pradesh - 226024</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-softpurple-500 shrink-0"></i>
+                        <span>+91 81127 80010</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-softpurple-500 shrink-0"></i>
+                        <span>care@babynest.store</span>
+                    </li>
+                </ul>
+                <div class="mt-4 flex items-center gap-2">
+                    <span class="px-2 py-1 rounded bg-slate-800 text-white text-[10px] font-extrabold">VISA</span>
+                    <span class="px-2 py-1 rounded bg-slate-800 text-white text-[10px] font-extrabold">MASTER</span>
+                    <span class="px-2 py-1 rounded bg-slate-800 text-white text-[10px] font-extrabold">UPI</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            <p>© 2026 BabyNest Store (India). Built with love for modern parents. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/918112780010?text=Hi%20BabyNest,%20I'm%20looking%20for%20some%20help!" target="_blank" 
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-[#25D366] text-white p-3 sm:p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+    </a>
+
+    <!-- SYSTEM DATABASE & STATE LOGIC (JAVASCRIPT) -->
+    <script>
+        // CORE DB / MOCK PRODUCTS DATA
+        let products = [
+            {
+                id: 1,
+                name: "Ultra-Soft Organic Cotton Onesies (Set of 3)",
+                category: "Baby Clothes",
+                price: 799,
+                oldPrice: 1299,
+                rating: 4.8,
+                reviewsCount: 142,
+                image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600",
+                description: "Crafted from 100% GOTS-certified organic cotton, these pastel bodysuits are incredibly soft, chemical-free, and designed with snap buttons for super easy diaper changes.",
+                safetyInfo: "Hypoallergenic, AZO-free dyes, dermatologist approved.",
+                benefits: "Super stretch comfort, breathable knit, nickel-free snaps.",
+                isBestSeller: true,
+                isNewArrival: false,
+                isCombo: false,
+                variants: ["Newborn", "0-3 Months", "3-6 Months", "6-12 Months"]
+            },
+            {
+                id: 2,
+                name: "Biodegradable Bamboo Wet Diapers (Pack of 60)",
+                category: "Diapers",
+                price: 899,
+                oldPrice: 1099,
+                rating: 4.9,
+                reviewsCount: 231,
+                image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600",
+                description: "Eco-friendly diaper bags made of bamboo fiber. Soft as silk, dry for up to 12 hours, with smart wetness indicator. Completely biodegradable.",
+                safetyInfo: "Fragrance-free, chlorine-free, alcohol-free.",
+                benefits: "Prevents diaper rash, leak-guards included, highly breathable.",
+                isBestSeller: true,
+                isNewArrival: false,
+                isCombo: false,
+                variants: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 3,
+                name: "No-Tears Gentle Baby Wash & Shampoo",
+                category: "Baby Skincare",
+                price: 349,
+                oldPrice: 450,
+                rating: 4.7,
+                reviewsCount: 98,
+                image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600",
+                description: "Cleanse your baby's delicate hair and body with our tear-free calendula-infused wash. Retains natural moisture skin barrier.",
+                safetyInfo: "Dermatologist tested, free from SLS, parabens & synthetic perfumes.",
+                benefits: "Soothing natural fragrance, mild formula, deeply hydrating.",
+                isBestSeller: false,
+                isNewArrival: true,
+                isCombo: false,
+                variants: ["200ml", "400ml (Pump Pack)"]
+            },
+            {
+                id: 4,
+                name: "Anti-Colic Glass Feeding Bottle (240ml)",
+                category: "Feeding Bottles",
+                price: 549,
+                oldPrice: 699,
+                rating: 4.6,
+                reviewsCount: 88,
+                image: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=600",
+                description: "Ultra-durable, premium borosilicate glass bottle featuring a physiological anti-colic teat that mimics natural breastfeeding.",
+                safetyInfo: "100% BPA-free, lead-free and heat-resistant glass.",
+                benefits: "Prevents air intake, easy to sterilize, soft silicone teat.",
+                isBestSeller: true,
+                isNewArrival: false,
+                isCombo: false,
+                variants: ["Single Pack", "Twin Pack"]
+            },
+            {
+                id: 5,
+                name: "Organic Wooden Teether & Rattle Set",
+                category: "Baby Toys",
+                price: 499,
+                oldPrice: 799,
+                rating: 4.8,
+                reviewsCount: 65,
+                image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80&w=600",
+                description: "Handcrafted neem-wood teething set designed beautifully to soothe aching baby gums and stimulate motor coordination.",
+                safetyInfo: "100% natural wood, food-grade mineral oil finishing, splinter-free.",
+                benefits: "Anti-bacterial wood, lightweight grip, musical sound nodes.",
+                isBestSeller: false,
+                isNewArrival: true,
+                isCombo: false,
+                variants: ["Standard Set"]
+            },
+            {
+                id: 6,
+                name: "Premium Muslin Cotton Swaddles (Pack of 2)",
+                category: "Baby Bedding",
+                price: 849,
+                oldPrice: 1199,
+                rating: 4.9,
+                reviewsCount: 112,
+                image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600",
+                description: "Super light, airy & exceptionally soft muslin fabrics that get softer with every single wash. Perfect for mimicking cozy womb comfort.",
+                safetyInfo: "Azo-free certified, breathable weave prevents overheating.",
+                benefits: "Multipurpose usage (stroller cover, burp cloth, swaddle).",
+                isBestSeller: false,
+                isNewArrival: false,
+                isCombo: false,
+                variants: ["Blue Clouds & Stars", "Pink Bunnies & Florals"]
+            },
+            {
+                id: 7,
+                name: "Deep Nourishment Coco Baby Lotion (200ml)",
+                category: "Baby Skincare",
+                price: 299,
+                oldPrice: 399,
+                rating: 4.5,
+                reviewsCount: 76,
+                image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=600",
+                description: "Infused with virgin coconut oil and shea butter, this daily premium cream locks in rich moisture leaving baby skin silky smooth.",
+                safetyInfo: "pH balanced (5.5), cruelty-free, safe on sensitive skin.",
+                benefits: "24-hour hydration, quick-absorbing non-sticky formulation.",
+                isBestSeller: false,
+                isNewArrival: true,
+                isCombo: false,
+                variants: ["200ml"]
+            },
+            {
+                id: 8,
+                name: "The Ultimate Newborn Welcome Basket",
+                category: "Gift Combos",
+                price: 2499,
+                oldPrice: 3499,
+                rating: 4.9,
+                reviewsCount: 54,
+                image: "https://images.unsplash.com/photo-1515488042361-404e9250afef?auto=format&fit=crop&q=80&w=600",
+                description: "Celebrate a newborn with our curated luxury trunk featuring 1 Swaddle, 2 Onesies, Baby Lotion, Wooden Teether, and a Cute Card.",
+                safetyInfo: "All items certified dermatologist approved and child safe.",
+                benefits: "Comes in a beautiful premium reusable storage storage box.",
+                isBestSeller: true,
+                isNewArrival: false,
+                isCombo: true,
+                variants: ["Baby Boy Box", "Baby Girl Box", "Gender Neutral Custom Box"]
+            }
+        ];
+
+        const defaultProducts = JSON.parse(JSON.stringify(products));
+        products = loadStoredProducts();
+
+        function safeParse(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (error) {
+                console.warn(`Resetting unreadable local data for ${key}`);
+                return fallback;
+            }
+        }
+
+        function loadStoredProducts() {
+            const stored = safeParse('babynest_products', null);
+            return Array.isArray(stored) && stored.length ? stored : defaultProducts;
+        }
+
+        // GLOBAL APPLICATION STATE
+        let state = {
+            currentView: 'home', // 'home' | 'shop' | 'detail' | 'cart' | 'checkout' | 'about' | 'contact' | 'faq' | 'privacy' | 'refund' | 'terms' | 'admin'
+            selectedProductId: null,
+            cart: safeParse('babynest_cart', []),
+            wishlist: safeParse('babynest_wishlist', []),
+            searchQuery: '',
+            shopFilters: {
+                category: 'All',
+                priceRange: 3000,
+                sort: 'popular' // 'lowHigh' | 'highLow' | 'popular'
+            },
+            wishlistFilter: false,
+            coupons: {
+                "BABY10": 10,
+                "WELCOME15": 15
+            },
+            appliedDiscountPercentage: 0,
+            activeCouponCode: '',
+            orders: safeParse('babynest_orders', [
+                { id: "BN-4501", date: "2024-03-24", amount: 1299, status: "Delivered", items: ["Eco Diapers x1"] },
+                { id: "BN-4502", date: "2024-03-25", amount: 799, status: "In Transit", items: ["Organic Onesies x1"] }
+            ]),
+            subscribers: safeParse('babynest_subscribers', []),
+            contacts: safeParse('babynest_contacts', []),
+            customer: safeParse('babynest_customer', null)
+        };
+
+        // LIFECYCLE CONTROLLER
+        window.onload = function() {
+            renderView();
+            updateHeaderCounts();
+        };
+
+        function saveState() {
+            localStorage.setItem('babynest_cart', JSON.stringify(state.cart));
+            localStorage.setItem('babynest_wishlist', JSON.stringify(state.wishlist));
+            localStorage.setItem('babynest_orders', JSON.stringify(state.orders));
+            localStorage.setItem('babynest_products', JSON.stringify(products));
+            localStorage.setItem('babynest_subscribers', JSON.stringify(state.subscribers));
+            localStorage.setItem('babynest_contacts', JSON.stringify(state.contacts));
+            if (state.customer) localStorage.setItem('babynest_customer', JSON.stringify(state.customer));
+            updateHeaderCounts();
+        }
+
+        function updateHeaderCounts() {
+            document.getElementById('cart-count').innerText = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('wishlist-count').innerText = state.wishlist.length;
+        }
+
+        // NAVIGATION ROUTER
+        function navigateTo(view, params = {}) {
+            state.currentView = view;
+            if (params.productId) state.selectedProductId = params.productId;
+            if (params.wishlistOnly) {
+                state.wishlistFilter = true;
+                state.currentView = 'shop';
+            } else {
+                state.wishlistFilter = false;
+            }
+            
+            // Auto close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderView();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function handleSearch(event) {
+            state.searchQuery = event.target.value;
+            if (event.key === 'Enter') {
+                triggerSearch();
+            }
+        }
+
+        function triggerSearch() {
+            const desktopSearch = document.getElementById('globalSearch');
+            const mobileSearch = document.getElementById('mobileSearch');
+            state.searchQuery = (desktopSearch && desktopSearch.value) || (mobileSearch && mobileSearch.value) || state.searchQuery;
+            state.currentView = 'shop';
+            renderView();
+        }
+
+        // VIEW REDIRECTOR / RENDERER
+        function renderView() {
+            const contentDiv = document.getElementById('app-content');
+            contentDiv.innerHTML = ''; // Clear out past elements
+
+            switch(state.currentView) {
+                case 'home':
+                    contentDiv.innerHTML = buildHomeHTML();
+                    break;
+                case 'shop':
+                    contentDiv.innerHTML = buildShopHTML();
+                    break;
+                case 'detail':
+                    contentDiv.innerHTML = buildDetailHTML(state.selectedProductId);
+                    break;
+                case 'cart':
+                    contentDiv.innerHTML = buildCartHTML();
+                    break;
+                case 'checkout':
+                    contentDiv.innerHTML = buildCheckoutHTML();
+                    break;
+                case 'about':
+                    contentDiv.innerHTML = buildAboutHTML();
+                    break;
+                case 'contact':
+                    contentDiv.innerHTML = buildContactHTML();
+                    break;
+                case 'faq':
+                    contentDiv.innerHTML = buildFaqHTML();
+                    break;
+                case 'privacy':
+                    contentDiv.innerHTML = buildPrivacyHTML();
+                    break;
+                case 'refund':
+                    contentDiv.innerHTML = buildRefundHTML();
+                    break;
+                case 'terms':
+                    contentDiv.innerHTML = buildTermsHTML();
+                    break;
+                case 'admin':
+                    contentDiv.innerHTML = buildAdminHTML();
+                    break;
+            }
+        }
+
+        // REUSABLE PRODUCT CARD GENERATOR
+        function renderProductCard(p) {
+            const isFav = state.wishlist.includes(p.id);
+            return `
+                <div class="bg-white border border-babypink-100 rounded-3xl mobile-soft-radius p-4 hover:shadow-baby transition-all duration-300 relative flex flex-col justify-between group h-full">
+                    <!-- Wishlist absolute badge -->
+                    <button onclick="toggleWishlist(${p.id}, event)" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-babypink-50 transition-colors">
+                        <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-babypink-500"></i>
+                    </button>
+                    
+                    <div class="cursor-pointer" onclick="navigateTo('detail', {productId: ${p.id}})">
+                        <!-- Product Image Box -->
+                        <div class="w-full h-48 mobile-product-media rounded-2xl mobile-soft-radius overflow-hidden bg-slate-50 mb-4 relative">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${p.isBestSeller ? `<span class="absolute top-2 left-2 bg-yellow-400 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">Bestseller</span>` : ''}
+                            ${p.isNewArrival ? `<span class="absolute top-2 left-2 bg-skyblue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">New</span>` : ''}
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="flex items-center gap-1.5 mb-2">
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-400">(${p.reviewsCount})</span>
+                        </div>
+
+                        <!-- Name & Category -->
+                        <p class="text-[11px] font-extrabold text-skyblue-500 uppercase tracking-widest mb-1 font-poppins">${p.category}</p>
+                        <h3 class="font-bold text-sm text-slate-800 line-clamp-2 hover:text-babypink-500 transition-colors mb-2">${p.name}</h3>
+                    </div>
+
+                    <!-- Price & CTA Operations -->
+                    <div class="mt-auto">
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-base font-extrabold text-slate-800">₹${p.price}</span>
+                            <span class="text-xs text-slate-400 line-through">₹${p.oldPrice}</span>
+                            <span class="text-[10px] text-emerald-500 font-bold bg-emerald-50 px-1.5 py-0.5 rounded-md">Save ${Math.round((p.oldPrice-p.price)/p.oldPrice*100)}%</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addToCart(${p.id}, true)" class="text-[11px] sm:text-xs font-bold py-2.5 px-1 bg-cream-100 hover:bg-cream-200 text-slate-700 rounded-full transition-colors flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-basket-shopping text-babypink-500"></i> Add
+                            </button>
+                            <button onclick="buyNow(${p.id})" class="text-[11px] sm:text-xs font-bold py-2.5 px-1 bg-babypink-500 hover:bg-babypink-600 text-white rounded-full transition-all shadow-sm">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // HOME PAGE BUILDER
+        // ==========================================
+        function buildHomeHTML() {
+            // Category Cards Array
+            const categories = [
+                { name: "Baby Clothes", icon: "fa-shirt", bg: "bg-babypink-50 text-babypink-500 border-babypink-100" },
+                { name: "Diapers", icon: "fa-baby", bg: "bg-skyblue-50 text-skyblue-500 border-skyblue-100" },
+                { name: "Baby Skincare", icon: "fa-pump-soap", bg: "bg-softpurple-50 text-softpurple-500 border-softpurple-100" },
+                { name: "Feeding Bottles", icon: "fa-bottle-baby", bg: "bg-cream-50 text-amber-500 border-cream-200" },
+                { name: "Baby Toys", icon: "fa-cubes", bg: "bg-emerald-50 text-emerald-500 border-emerald-100" },
+                { name: "Baby Bedding", icon: "fa-bed", bg: "bg-orange-50 text-orange-500 border-orange-100" }
+            ];
+
+            let catsHTML = categories.map(cat => `
+                <div onclick="selectCategoryFilter('${cat.name}')" class="flex flex-col items-center justify-center p-6 border rounded-3xl cursor-pointer ${cat.bg} hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm mb-3">
+                        <i class="fa-solid ${cat.icon} text-2xl"></i>
+                    </div>
+                    <span class="font-bold text-sm text-slate-800">${cat.name}</span>
+                </div>
+            `).join('');
+
+            // Best Sellers
+            let bestSellers = products.filter(p => p.isBestSeller).map(p => renderProductCard(p)).join('');
+            // New Arrivals
+            let newArrivals = products.filter(p => p.isNewArrival).map(p => renderProductCard(p)).join('');
+
+            return `
+                <div class="page-fade">
+                    <!-- HERO BANNER SECTION -->
+                    <section class="relative bg-gradient-to-r from-babypink-50 via-cream-50 to-skyblue-50 overflow-hidden py-10 sm:py-16 lg:py-24 cloud-bg">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            
+                            <!-- Left Column (Content) -->
+                            <div class="z-10 text-center lg:text-left">
+                                <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-babypink-200 text-xs font-extrabold text-babypink-500 shadow-sm mb-6 animate-bounce">
+                                    🐣 100% Organic & Doctor Certified
+                                </span>
+                                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-800 leading-tight tracking-tight font-poppins">
+                                    Everything Your Baby <br>
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-babypink-500 to-skyblue-500">Needs, With Love.</span>
+                                </h1>
+                                <p class="mt-6 text-sm sm:text-base text-slate-500 max-w-lg mx-auto lg:mx-0 leading-relaxed font-nunito">
+                                    Dermatologist-tested formulas, ultra-soft cotton items, and completely non-toxic organic toys handcrafted carefully to give your newborn unmatched warmth & wellness.
+                                </p>
+                                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4">
+                                    <button onclick="navigateTo('shop')" class="w-full sm:w-auto px-8 py-4 bg-babypink-500 hover:bg-babypink-600 text-white font-extrabold rounded-full text-sm sm:text-base shadow-baby hover:-translate-y-1 transition-all duration-300">
+                                        Shop Best Sellers <i class="fa-solid fa-arrow-right ml-2"></i>
+                                    </button>
+                                    <button onclick="navigateTo('about')" class="w-full sm:w-auto px-8 py-4 bg-white border border-babypink-200 hover:bg-babypink-50 text-slate-700 font-extrabold rounded-full text-sm sm:text-base hover:-translate-y-1 transition-all duration-300">
+                                        Our Story
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right Column (Illustrative Image with Cute Bubbles) -->
+                            <div class="relative flex justify-center lg:justify-end">
+                                <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full border-4 border-dashed border-babypink-300 flex items-center justify-center p-6 animate-[spin_60s_linear_infinite]">
+                                    <!-- Inner Floating Circles -->
+                                    <div class="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-skyblue-200 animate-pulse"></div>
+                                    <div class="absolute -bottom-4 -right-4 w-16 h-16 rounded-full bg-softpurple-200 animate-bounce"></div>
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center p-8">
+                                    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600" 
+                                         alt="Cozy Newborn Baby" 
+                                         class="w-60 h-60 sm:w-80 sm:h-80 object-cover rounded-full shadow-2xl border-4 border-white">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SHOP BY CATEGORY -->
+                    <section class="py-16 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-xl mx-auto mb-12">
+                                <span class="text-xs font-bold text-babypink-500 tracking-widest uppercase mb-2 block font-poppins">Our Departments</span>
+                                <h2 class="text-3xl font-extrabold text-slate-800">Shop By Cute Categories</h2>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                                ${catsHTML}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BEST SELLING PRODUCTS -->
+                    <section class="py-16 bg-cream-50/50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex flex-col sm:flex-row items-center justify-between mb-12">
+                                <div class="text-center sm:text-left mb-6 sm:mb-0">
+                                    <span class="text-xs font-bold text-skyblue-500 tracking-widest uppercase mb-2 block font-poppins">Top Choice Products</span>
+                                    <h2 class="text-3xl font-extrabold text-slate-800">Our Best Selling Range</h2>
+                                </div>
+                                <button onclick="navigateTo('shop')" class="px-6 py-2.5 bg-white border border-babypink-200 hover:bg-babypink-500 hover:text-white text-slate-700 font-bold rounded-full text-sm transition-all duration-300">
+                                    Explore All <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                ${bestSellers}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- WHY CHOOSE US -->
+                    <section class="py-20 bg-white relative overflow-hidden">
+                        <div class="absolute -top-16 -left-16 w-48 h-48 bg-babypink-100 rounded-full mix-blend-multiply filter blur-xl opacity-30"></div>
+                        <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-skyblue-100 rounded-full mix-blend-multiply filter blur-xl opacity-30"></div>
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-xl mx-auto mb-16">
+                                <span class="text-xs font-bold text-softpurple-500 tracking-widest uppercase mb-2 block font-poppins">Pure Love, Guaranteed</span>
+                                <h2 class="text-3xl font-extrabold text-slate-800">Why Loving Parents Choose BabyNest?</h2>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                                <div class="bg-cream-50 p-8 rounded-3xl border border-cream-200 shadow-sm">
+                                    <div class="w-14 h-14 bg-babypink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fa-solid fa-seedling text-babypink-500 text-xl"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-slate-800 mb-3">100% GOTS Organic Cotton</h3>
+                                    <p class="text-sm text-slate-500 leading-relaxed font-nunito">Our fabrics contain zero chemicals, synthetic coloring, or harsh materials that may scratch soft baby skin.</p>
+                                </div>
+                                <div class="bg-skyblue-50 p-8 rounded-3xl border border-skyblue-100 shadow-sm">
+                                    <div class="w-14 h-14 bg-skyblue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fa-solid fa-prescription-bottle-medical text-skyblue-500 text-xl"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-slate-800 mb-3">Pediatrician Tested Skincare</h3>
+                                    <p class="text-sm text-slate-500 leading-relaxed font-nunito">We blend virgin ingredients to ensure completely safe daily protection for your baby's delicate pH 5.5 natural layers.</p>
+                                </div>
+                                <div class="bg-softpurple-50 p-8 rounded-3xl border border-softpurple-100 shadow-sm">
+                                    <div class="w-14 h-14 bg-softpurple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fa-solid fa-face-smile text-softpurple-500 text-xl"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-slate-800 mb-3">Parent Love Support</h3>
+                                    <p class="text-sm text-slate-500 leading-relaxed font-nunito">We offer rapid shipping across India, easy refund structures, and an on-demand WhatsApp expert careline.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- NEW ARRIVALS & OFFERS -->
+                    <section class="py-16 bg-cream-50/50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex flex-col sm:flex-row items-center justify-between mb-12">
+                                <div class="text-center sm:text-left">
+                                    <span class="text-xs font-bold text-babypink-500 tracking-widest uppercase mb-2 block font-poppins">Fresh Collection</span>
+                                    <h2 class="text-3xl font-extrabold text-slate-800">Delightful New Arrivals</h2>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                ${newArrivals}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CUSTOMER REVIEWS (TESTIMONIALS) -->
+                    <section class="py-20 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-xl mx-auto mb-16">
+                                <span class="text-xs font-bold text-skyblue-500 tracking-widest uppercase mb-2 block font-poppins">Verified Love Letters</span>
+                                <h2 class="text-3xl font-extrabold text-slate-800">What Fellow Parents Are Saying</h2>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="p-6 bg-cream-50 rounded-3xl border border-cream-200">
+                                    <div class="flex text-yellow-400 text-xs mb-4">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed italic font-nunito mb-6">"Absolutely stunning quality. The bamboo diapers saved my 3-month-old from painful red rashes. I am never going back to conventional brands."</p>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-babypink-200 font-bold text-xs flex items-center justify-center text-slate-800">AD</div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-slate-800">Ananya Deshmukh</h4>
+                                            <p class="text-[10px] text-slate-400">Verified Mom, Mumbai</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-6 bg-skyblue-50 rounded-3xl border border-skyblue-100">
+                                    <div class="flex text-yellow-400 text-xs mb-4">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed italic font-nunito mb-6">"Ordered the Newborn Welcome Basket for my sister's baby shower. The box looked so royal! Highly recommend for gifting."</p>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-skyblue-200 font-bold text-xs flex items-center justify-center text-slate-800">RK</div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-slate-800">Rohit Kapoor</h4>
+                                            <p class="text-[10px] text-slate-400">Verified Uncle, Bangalore</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-6 bg-softpurple-50 rounded-3xl border border-softpurple-100">
+                                    <div class="flex text-yellow-400 text-xs mb-4">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p class="text-sm text-slate-600 leading-relaxed italic font-nunito mb-6">"Excellent customer service! I wanted to change the onesie sizes after order placement, and they helped me within 10 minutes on WhatsApp."</p>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-softpurple-200 font-bold text-xs flex items-center justify-center text-slate-800">PM</div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-slate-800">Prerna Mehta</h4>
+                                            <p class="text-[10px] text-slate-400">Verified Parent, Delhi</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- NEWSLETTER SIGNUP -->
+                    <section class="py-16 bg-gradient-to-r from-babypink-500 to-softpurple-500 text-white text-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-white/5 backdrop-blur-[2px]"></div>
+                        <div class="max-w-2xl mx-auto px-4 relative z-10">
+                            <h2 class="text-3xl font-extrabold mb-4 font-poppins">Join Our Happy Parents Club</h2>
+                            <p class="text-sm text-slate-100 max-w-md mx-auto leading-relaxed mb-8">Sign up now to receive 15% off coupon details, baby care tips, & priority stock notifications directly in your inbox.</p>
+                            <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                                <input type="email" id="newsletter-email" placeholder="Enter your email address..." class="flex-1 px-6 py-3.5 rounded-full border-none focus:outline-none text-slate-800 text-sm shadow-md">
+                                <button onclick="subscribeNewsletter()" class="px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-full text-sm shadow-md transition-colors">Join Now</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // SHOP PAGE BUILDER
+        // ==========================================
+        function selectCategoryFilter(cat) {
+            state.shopFilters.category = cat;
+            navigateTo('shop');
+        }
+
+        function buildShopHTML() {
+            // Apply Search, Filters, Wishlist filters
+            let filtered = products.filter(p => {
+                // Search filter
+                if (state.searchQuery) {
+                    const match = p.name.toLowerCase().includes(state.searchQuery.toLowerCase()) || 
+                                  p.category.toLowerCase().includes(state.searchQuery.toLowerCase());
+                    if (!match) return false;
+                }
+                // Category Filter
+                if (state.shopFilters.category !== 'All') {
+                    if (p.category !== state.shopFilters.category) return false;
+                }
+                // Price Range Filter
+                if (p.price > state.shopFilters.priceRange) return false;
+
+                // Wishlist only filter
+                if (state.wishlistFilter) {
+                    if (!state.wishlist.includes(p.id)) return false;
+                }
+
+                return true;
+            });
+
+            // Sorting
+            if (state.shopFilters.sort === 'lowHigh') {
+                filtered.sort((a,b) => a.price - b.price);
+            } else if (state.shopFilters.sort === 'highLow') {
+                filtered.sort((a,b) => b.price - a.price);
+            }
+
+            const activeCats = ['All', 'Baby Clothes', 'Diapers', 'Baby Skincare', 'Feeding Bottles', 'Baby Toys', 'Baby Bedding', 'Gift Combos'];
+            const catButtons = activeCats.map(cat => `
+                <button onclick="updateShopFilter('category', '${cat}')" 
+                        class="px-4 py-2 rounded-full text-xs font-bold transition-all border shrink-0 
+                               ${state.shopFilters.category === cat ? 'bg-babypink-500 border-babypink-500 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-babypink-300'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            const shopGridHTML = filtered.length > 0 
+                ? filtered.map(p => renderProductCard(p)).join('')
+                : `
+                    <div class="col-span-full text-center py-20 bg-cream-50 rounded-3xl border border-cream-200">
+                        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa-solid fa-face-sad-tear text-slate-400 text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800">No products matching your requirements</h3>
+                        <p class="text-sm text-slate-400 mt-1">Try resetting your filters or modifying search keywords.</p>
+                        <button onclick="resetShopFilters()" class="mt-4 px-6 py-2 bg-babypink-500 text-white font-bold rounded-full text-xs hover:bg-babypink-600">Reset Filters</button>
+                    </div>
+                `;
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-fade">
+                    <nav class="text-xs text-slate-400 mb-6 flex gap-2">
+                        <a href="#" onclick="navigateTo('home')" class="hover:underline">Home</a>
+                        <span>/</span>
+                        <span class="text-slate-600 font-bold">${state.wishlistFilter ? 'My Wishlist' : 'Shop'}</span>
+                    </nav>
+
+                    <h1 class="text-3xl font-extrabold text-slate-800 mb-2">${state.wishlistFilter ? '✨ My Wishlisted Products' : '👼 Browse Our Cute Collection'}</h1>
+                    <p class="text-sm text-slate-400 mb-8">${state.wishlistFilter ? 'Your hand-picked items saved for your baby.' : 'Hand-screened safe items for developmental wellness.'}</p>
+
+                    <!-- Filter Area -->
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                        
+                        <!-- Left Side Filters (Desktop) / Dropdowns (Mobile) -->
+                        <div class="space-y-6">
+                            <!-- Category Selectors -->
+                            <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-sm text-slate-800 mb-4 uppercase tracking-wide">Category</h3>
+                                <div class="flex flex-col gap-2.5">
+                                    ${activeCats.map(cat => `
+                                        <button onclick="updateShopFilter('category', '${cat}')" class="flex items-center justify-between text-sm font-semibold transition-colors py-1 ${state.shopFilters.category === cat ? 'text-babypink-500 font-extrabold' : 'text-slate-500 hover:text-slate-800'}">
+                                            <span>${cat}</span>
+                                            <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-400 font-normal">${cat === 'All' ? products.length : products.filter(p => p.category === cat).length}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Price Slider -->
+                            <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-sm text-slate-800 mb-4 uppercase tracking-wide">Max Budget</h3>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs text-slate-400">₹200</span>
+                                    <span class="text-sm font-bold text-babypink-500">₹${state.shopFilters.priceRange}</span>
+                                </div>
+                                <input type="range" min="300" max="3500" step="50" value="${state.shopFilters.priceRange}" 
+                                       class="w-full accent-babypink-500 cursor-pointer" 
+                                       oninput="updateShopFilter('priceRange', this.value)">
+                            </div>
+
+                            <!-- Sorting Select -->
+                            <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-sm text-slate-800 mb-4 uppercase tracking-wide">Sort Results</h3>
+                                <select onchange="updateShopFilter('sort', this.value)" class="w-full p-2 rounded-xl border border-slate-200 focus:outline-none text-sm text-slate-600 bg-cream-50 font-semibold">
+                                    <option value="popular" ${state.shopFilters.sort === 'popular' ? 'selected' : ''}>Popularity</option>
+                                    <option value="lowHigh" ${state.shopFilters.sort === 'lowHigh' ? 'selected' : ''}>Price: Low to High</option>
+                                    <option value="highLow" ${state.shopFilters.sort === 'highLow' ? 'selected' : ''}>Price: High to Low</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Grid Area -->
+                        <div class="lg:col-span-3">
+                            <!-- Category Quick Badges (Horizontal Scroll on Mobile) -->
+                            <div class="flex gap-2 overflow-x-auto pb-4 scrollbar-none mb-6">
+                                ${catButtons}
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${shopGridHTML}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateShopFilter(key, value) {
+            state.shopFilters[key] = key === 'priceRange' ? Number(value) : value;
+            renderView();
+        }
+
+        function resetShopFilters() {
+            state.shopFilters = { category: 'All', priceRange: 3000, sort: 'popular' };
+            state.searchQuery = '';
+            renderView();
+        }
+
+        // ==========================================
+        // PRODUCT DETAILS PAGE BUILDER
+        // ==========================================
+        function buildDetailHTML(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return `<div class="p-20 text-center">Product not found.</div>`;
+
+            // Make custom variants tags
+            const variantTags = p.variants.map((v, i) => `
+                <button onclick="selectVariant(this)" class="px-4 py-2 border rounded-full text-xs font-bold transition-all ${i===0 ? 'bg-babypink-500 border-babypink-500 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-babypink-300'}">
+                    ${v}
+                </button>
+            `).join('');
+
+            // Related Products
+            let related = products.filter(item => item.category === p.category && item.id !== p.id)
+                                  .slice(0, 4)
+                                  .map(item => renderProductCard(item)).join('');
+            if (!related) {
+                related = products.filter(item => item.id !== p.id).slice(0, 4).map(item => renderProductCard(item)).join('');
+            }
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-fade">
+                    <nav class="text-xs text-slate-400 mb-6 flex gap-2">
+                        <a href="#" onclick="navigateTo('home')" class="hover:underline">Home</a>
+                        <span>/</span>
+                        <a href="#" onclick="navigateTo('shop')" class="hover:underline">Shop</a>
+                        <span>/</span>
+                        <span class="text-slate-600 font-bold">${p.name}</span>
+                    </nav>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12 lg:mb-16">
+                        <!-- Left Side Image Gallery -->
+                        <div>
+                            <div class="w-full h-72 sm:h-96 rounded-3xl mobile-soft-radius overflow-hidden bg-slate-50 mb-4 border border-babypink-100">
+                                <img id="main-product-img" src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                                <div onclick="document.getElementById('main-product-img').src='${p.image}'" class="h-16 sm:h-20 rounded-xl overflow-hidden cursor-pointer border-2 border-babypink-400"><img src="${p.image}" class="w-full h-full object-cover"></div>
+                                <div onclick="document.getElementById('main-product-img').src='https://images.unsplash.com/photo-1515488042361-404e9250afef?auto=format&fit=crop&q=80&w=600'" class="h-16 sm:h-20 rounded-xl overflow-hidden cursor-pointer border border-transparent hover:border-babypink-400"><img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover"></div>
+                                <div onclick="document.getElementById('main-product-img').src='https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=600'" class="h-16 sm:h-20 rounded-xl overflow-hidden cursor-pointer border border-transparent hover:border-babypink-400"><img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover"></div>
+                                <div onclick="document.getElementById('main-product-img').src='https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600'" class="h-16 sm:h-20 rounded-xl overflow-hidden cursor-pointer border border-transparent hover:border-babypink-400"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side Details Content -->
+                        <div class="flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-babypink-500 to-skyblue-500 uppercase tracking-widest font-poppins">${p.category}</span>
+                                <h1 class="text-xl sm:text-3xl font-extrabold text-slate-800 mt-2 mb-4 leading-snug">${p.name}</h1>
+                                
+                                <!-- Rating & Reviews Count -->
+                                <div class="flex items-center gap-2 mb-6">
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-slate-500">${p.rating} Star Rating (${p.reviewsCount} verified user reviews)</span>
+                                </div>
+
+                                <!-- Prices -->
+                                <div class="flex flex-wrap items-baseline gap-3 mb-6 py-4 px-4 sm:px-6 bg-cream-50 border border-cream-200 rounded-3xl mobile-soft-radius max-w-sm">
+                                    <span class="text-3xl font-extrabold text-slate-800">₹${p.price}</span>
+                                    <span class="text-base text-slate-400 line-through">₹${p.oldPrice}</span>
+                                    <span class="text-xs text-emerald-500 font-extrabold bg-emerald-100/60 px-2 py-1 rounded-md">Save ₹${p.oldPrice - p.price}</span>
+                                </div>
+
+                                <!-- Description -->
+                                <p class="text-sm text-slate-500 leading-relaxed mb-6">${p.description}</p>
+
+                                <!-- Size Selector -->
+                                <div class="mb-6">
+                                    <h4 class="font-bold text-xs text-slate-400 uppercase tracking-wider mb-3">Choose Variant / Size</h4>
+                                    <div class="flex flex-wrap gap-2.5">
+                                        ${variantTags}
+                                    </div>
+                                </div>
+
+                                <!-- Quantity & Pin -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 pt-4 border-t border-slate-100">
+                                    <div>
+                                        <h4 class="font-bold text-xs text-slate-400 uppercase tracking-wider mb-2">Quantity</h4>
+                                        <div class="flex items-center border border-slate-200 rounded-full w-28 bg-white overflow-hidden">
+                                            <button onclick="decrementQty()" class="px-3 py-1.5 hover:bg-slate-50 text-slate-600 font-bold"><i class="fa-solid fa-minus text-xs"></i></button>
+                                            <input type="text" id="p-qty" value="1" class="w-10 text-center border-none text-sm font-bold focus:outline-none focus:ring-0">
+                                            <button onclick="incrementQty()" class="px-3 py-1.5 hover:bg-slate-50 text-slate-600 font-bold"><i class="fa-solid fa-plus text-xs"></i></button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-xs text-slate-400 uppercase tracking-wider mb-2">Delivery Check</h4>
+                                        <div class="flex max-w-xs relative rounded-full overflow-hidden border border-slate-200">
+                                            <input type="text" id="pincode" placeholder="Enter Pincode" class="w-full px-4 py-1.5 text-xs bg-white border-none focus:outline-none">
+                                            <button onclick="checkPincode()" class="absolute right-0 top-0 bottom-0 bg-babypink-500 hover:bg-babypink-600 text-white font-bold text-[10px] px-3.5 transition-colors">Check</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Buttons action grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                                <button onclick="addToCart(${p.id}, false, document.getElementById('p-qty').value)" class="w-full py-4 rounded-full font-bold bg-white border border-babypink-200 hover:bg-babypink-50 text-slate-800 transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-basket-shopping text-babypink-500"></i> Add to Basket
+                                </button>
+                                <button onclick="buyNow(${p.id}, document.getElementById('p-qty').value)" class="w-full py-4 rounded-full font-bold bg-babypink-500 hover:bg-babypink-600 text-white shadow-baby hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                                    Buy Now Directly
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs for Product specifications -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 border-t border-slate-150 pt-10">
+                        <div class="bg-cream-50 p-6 rounded-3xl border border-cream-200">
+                            <h4 class="font-bold text-base text-slate-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-flask text-babypink-500"></i> Safety Standards</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">${p.safetyInfo}</p>
+                        </div>
+                        <div class="bg-skyblue-50 p-6 rounded-3xl border border-skyblue-100">
+                            <h4 class="font-bold text-base text-slate-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-star text-skyblue-500"></i> Key Benefits</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">${p.benefits}</p>
+                        </div>
+                        <div class="bg-softpurple-50 p-6 rounded-3xl border border-softpurple-100">
+                            <h4 class="font-bold text-base text-slate-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-heart text-softpurple-500"></i> Eco & Loving</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">No plastics, biodegradable packaging, sustainable supply chains sourced from certified local partners across India.</p>
+                        </div>
+                    </div>
+
+                    <!-- RELATED PRODUCTS -->
+                    <div class="border-t border-slate-150 pt-16">
+                        <h2 class="text-2xl font-extrabold text-slate-800 mb-8 text-center sm:text-left">👶 Complete Your Baby's Care Set</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${related}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // VARIANT SELECTION ANIMATION
+        function selectVariant(el) {
+            const container = el.parentElement;
+            container.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('bg-babypink-500', 'border-babypink-500', 'text-white');
+                btn.classList.add('bg-white', 'border-slate-200', 'text-slate-600');
+            });
+            el.classList.remove('bg-white', 'border-slate-200', 'text-slate-600');
+            el.classList.add('bg-babypink-500', 'border-babypink-500', 'text-white');
+        }
+
+        // DECREMENT/INCREMENT PRODUCT QUANTITY
+        function decrementQty() {
+            let qty = parseInt(document.getElementById('p-qty').value);
+            if (qty > 1) document.getElementById('p-qty').value = qty - 1;
+        }
+
+        function incrementQty() {
+            let qty = parseInt(document.getElementById('p-qty').value);
+            document.getElementById('p-qty').value = qty + 1;
+        }
+
+        function checkPincode() {
+            const val = document.getElementById('pincode').value;
+            if (val.length === 6 && !isNaN(val)) {
+                Swal.fire({
+                    title: 'Delivery Available!',
+                    text: 'Standard delivery in 2-3 business days. COD is available.',
+                    icon: 'success',
+                    confirmButtonColor: '#FF6B8B'
+                });
+            } else {
+                Swal.fire({
+                    title: 'Invalid Pincode',
+                    text: 'Please type in a genuine 6 digit Pincode.',
+                    icon: 'error',
+                    confirmButtonColor: '#FF6B8B'
+                });
+            }
+        }
+
+        // ==========================================
+        // CART PAGE BUILDER
+        // ==========================================
+        function buildCartHTML() {
+            if (state.cart.length === 0) {
+                return `
+                    <div class="max-w-2xl mx-auto px-4 py-20 text-center page-fade">
+                        <div class="w-20 h-20 bg-cream-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-basket-shopping text-babypink-500 text-3xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Your Shopping Basket is Empty</h2>
+                        <p class="text-sm text-slate-400 mb-8 leading-relaxed">Looks like you haven't decided on any organic treats for your little bundle yet!</p>
+                        <button onclick="navigateTo('shop')" class="px-8 py-4 bg-babypink-500 text-white font-extrabold rounded-full shadow-baby hover:bg-babypink-600">Start Shopping</button>
+                    </div>
+                `;
+            }
+
+            let cartItemsHTML = state.cart.map(item => {
+                const p = products.find(x => x.id === item.productId);
+                if (!p) return '';
+                return `
+                    <div class="flex items-start sm:items-center gap-3 sm:gap-4 py-4 border-b border-slate-100 mobile-stack">
+                        <img src="${p.image}" class="w-full sm:w-20 h-44 sm:h-20 object-cover rounded-xl shrink-0 border border-slate-100">
+                        <div class="flex-1 min-w-0 mobile-full">
+                            <p class="text-[10px] text-skyblue-500 font-bold uppercase">${p.category}</p>
+                            <h4 class="font-bold text-sm text-slate-800 sm:truncate cursor-pointer hover:text-babypink-500" onclick="navigateTo('detail', {productId: ${p.id}})">${p.name}</h4>
+                            <p class="text-xs text-slate-400 mt-1">Price: ₹${p.price}</p>
+                        </div>
+                        <div class="flex items-center border border-slate-200 rounded-full overflow-hidden bg-white shrink-0">
+                            <button onclick="updateCartQty(${p.id}, -1)" class="px-2.5 py-1 text-xs hover:bg-slate-50 font-bold text-slate-500"><i class="fa-solid fa-minus"></i></button>
+                            <span class="w-8 text-center text-xs font-bold text-slate-800">${item.quantity}</span>
+                            <button onclick="updateCartQty(${p.id}, 1)" class="px-2.5 py-1 text-xs hover:bg-slate-50 font-bold text-slate-500"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <div class="text-left sm:text-right shrink-0">
+                            <p class="font-bold text-sm text-slate-800">₹${p.price * item.quantity}</p>
+                            <button onclick="removeFromCart(${p.id})" class="text-xs text-red-400 hover:text-red-500 underline mt-1">Remove</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Calculations
+            let subtotal = state.cart.reduce((sum, item) => {
+                const p = products.find(x => x.id === item.productId);
+                return sum + (p ? p.price * item.quantity : 0);
+            }, 0);
+
+            let shipping = subtotal >= 999 ? 0 : 99;
+            let discount = Math.round(subtotal * (state.appliedDiscountPercentage / 100));
+            let total = subtotal - discount + shipping;
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-fade">
+                    <h1 class="text-3xl font-extrabold text-slate-800 mb-8"><i class="fa-solid fa-basket-shopping text-babypink-500 mr-2"></i>My Shopping Basket</h1>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+                        <!-- Left Side: Items List -->
+                        <div class="lg:col-span-2 bg-white border border-babypink-100 rounded-3xl mobile-soft-radius p-4 sm:p-6 shadow-sm">
+                            <div class="divide-y divide-slate-100">
+                                ${cartItemsHTML}
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Order Summary -->
+                        <div>
+                            <div class="bg-white border border-babypink-100 rounded-3xl mobile-soft-radius p-4 sm:p-6 shadow-sm mb-6">
+                                <h3 class="font-bold text-base text-slate-800 mb-4 border-b border-slate-100 pb-3">Order Summary</h3>
+                                
+                                <div class="space-y-3.5 mb-6 text-sm">
+                                    <div class="flex justify-between text-slate-500">
+                                        <span>Basket Subtotal</span>
+                                        <span class="font-bold text-slate-800">₹${subtotal}</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-500">
+                                        <span>Shipping Delivery</span>
+                                        <span class="font-bold text-slate-800">${shipping === 0 ? '<span class="text-emerald-500">FREE</span>' : '₹'+shipping}</span>
+                                    </div>
+                                    ${discount > 0 ? `
+                                        <div class="flex justify-between text-emerald-500 font-bold">
+                                            <span>Coupon Discount (${state.appliedDiscountPercentage}%)</span>
+                                            <span>- ₹${discount}</span>
+                                        </div>
+                                    ` : ''}
+                                    <div class="border-t border-slate-100 pt-3 flex justify-between text-base font-extrabold text-slate-800">
+                                        <span>Est. Grand Total</span>
+                                        <span>₹${total}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Promo Coupon Check -->
+                                <div class="mb-6">
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Apply Promotion Code</label>
+                                    <div class="flex relative rounded-full overflow-hidden border border-slate-200 bg-slate-50">
+                                        <input type="text" id="couponCodeInput" placeholder="Try BABY10" value="${state.activeCouponCode}" class="w-full px-4 py-2.5 text-xs bg-transparent border-none focus:outline-none">
+                                        <button onclick="applyCoupon()" class="absolute right-0 top-0 bottom-0 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-4">Apply</button>
+                                    </div>
+                                </div>
+
+                                <button onclick="navigateTo('checkout')" class="w-full py-4 rounded-full font-bold bg-babypink-500 hover:bg-babypink-600 text-white shadow-baby hover:-translate-y-0.5 transition-all text-center block">
+                                    Proceed To Checkout <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateCartQty(prodId, diff) {
+            const item = state.cart.find(x => x.productId === prodId);
+            if (item) {
+                item.quantity += diff;
+                if (item.quantity <= 0) {
+                    removeFromCart(prodId);
+                    return;
+                }
+            }
+            saveState();
+            renderView();
+        }
+
+        function removeFromCart(prodId) {
+            state.cart = state.cart.filter(x => x.productId !== prodId);
+            saveState();
+            renderView();
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('couponCodeInput').value.trim().toUpperCase();
+            if (state.coupons[code]) {
+                state.appliedDiscountPercentage = state.coupons[code];
+                state.activeCouponCode = code;
+                Swal.fire({
+                    title: 'Coupon Applied!',
+                    text: `Code matched! You have received ${state.coupons[code]}% discount off order subtotal.`,
+                    icon: 'success',
+                    confirmButtonColor: '#FF6B8B'
+                });
+                renderView();
+            } else {
+                Swal.fire({
+                    title: 'Invalid Coupon',
+                    text: 'The code you typed is inactive or expired.',
+                    icon: 'error',
+                    confirmButtonColor: '#FF6B8B'
+                });
+            }
+        }
+
+        // ==========================================
+        // CHECKOUT PAGE BUILDER
+        // ==========================================
+        function buildCheckoutHTML() {
+            if (state.cart.length === 0) {
+                return `
+                    <div class="max-w-2xl mx-auto px-4 py-20 text-center page-fade">
+                        <div class="w-20 h-20 bg-cream-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-basket-shopping text-babypink-500 text-3xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Checkout needs a basket first</h2>
+                        <p class="text-sm text-slate-400 mb-8 leading-relaxed">Add a product before placing an order.</p>
+                        <button onclick="navigateTo('shop')" class="px-8 py-4 bg-babypink-500 text-white font-extrabold rounded-full shadow-baby hover:bg-babypink-600">Shop Products</button>
+                    </div>
+                `;
+            }
+
+            let subtotal = state.cart.reduce((sum, item) => {
+                const p = products.find(x => x.id === item.productId);
+                return sum + (p ? p.price * item.quantity : 0);
+            }, 0);
+
+            let shipping = subtotal >= 999 ? 0 : 99;
+            let discount = Math.round(subtotal * (state.appliedDiscountPercentage / 100));
+            let total = subtotal - discount + shipping;
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-fade">
+                    <h1 class="text-3xl font-extrabold text-slate-800 mb-8">🏠 Secure Checkout</h1>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Left Forms Column -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Shipping & Delivery Form -->
+                            <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-base text-slate-800 mb-4 border-b border-slate-100 pb-3">Delivery Address Details</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">First Name</label>
+                                        <input type="text" id="chk-fname" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Last Name</label>
+                                        <input type="text" id="chk-lname" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Street Address</label>
+                                        <input type="text" id="chk-address" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none" placeholder="Apartment, suite, unit, block, area">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Town / City</label>
+                                        <input type="text" id="chk-city" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Pincode</label>
+                                        <input type="text" id="chk-pin" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Phone Number</label>
+                                        <input type="tel" id="chk-phone" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                                        <input type="email" id="chk-email" required class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Selection -->
+                            <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-base text-slate-800 mb-4 border-b border-slate-100 pb-3">Choose Secure Payment Method</h3>
+                                <div class="space-y-3">
+                                    <label class="flex items-center gap-3.5 p-4 border border-slate-100 rounded-2xl cursor-pointer hover:bg-cream-50">
+                                        <input type="radio" name="payment" value="Razorpay" checked class="accent-babypink-500">
+                                        <div class="flex-1">
+                                            <span class="block text-sm font-bold text-slate-800">Secure Payment Gateway (Cards / UPI / NetBanking)</span>
+                                            <span class="block text-xs text-slate-400">Securely processed via Razorpay standard sandbox</span>
+                                        </div>
+                                        <i class="fa-solid fa-credit-card text-skyblue-500 text-lg"></i>
+                                    </label>
+                                    <label class="flex items-center gap-3.5 p-4 border border-slate-100 rounded-2xl cursor-pointer hover:bg-cream-50">
+                                        <input type="radio" name="payment" value="COD" class="accent-babypink-500">
+                                        <div class="flex-1">
+                                            <span class="block text-sm font-bold text-slate-800">Cash On Delivery (COD)</span>
+                                            <span class="block text-xs text-slate-400">Pay inside India at your doorstep</span>
+                                        </div>
+                                        <i class="fa-solid fa-hand-holding-dollar text-emerald-500 text-lg"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Order Summary Box -->
+                        <div>
+                            <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-base text-slate-800 mb-4 border-b border-slate-100 pb-3">Complete Checkout</h3>
+                                
+                                <div class="space-y-3.5 mb-6 text-sm">
+                                    <div class="flex justify-between text-slate-500">
+                                        <span>Subtotal</span>
+                                        <span class="font-bold text-slate-800">₹${subtotal}</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-500">
+                                        <span>Shipping</span>
+                                        <span class="font-bold text-slate-800">${shipping === 0 ? 'FREE' : '₹'+shipping}</span>
+                                    </div>
+                                    ${discount > 0 ? `<div class="flex justify-between text-emerald-500 font-bold"><span>Discount</span><span>- ₹${discount}</span></div>` : ''}
+                                    <div class="border-t border-slate-100 pt-3 flex justify-between text-base font-extrabold text-slate-800">
+                                        <span>Total Amount</span>
+                                        <span class="text-xl text-babypink-500 font-extrabold">₹${total}</span>
+                                    </div>
+                                </div>
+
+                                <button onclick="placeOrder()" class="w-full py-4 rounded-full font-bold bg-babypink-500 hover:bg-babypink-600 text-white shadow-baby hover:-translate-y-0.5 transition-all text-center block">
+                                    Submit & Pay Order
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function placeOrder() {
+            // Validate basic inputs
+            const fName = document.getElementById('chk-fname').value.trim();
+            const lName = document.getElementById('chk-lname').value.trim();
+            const address = document.getElementById('chk-address').value.trim();
+            const city = document.getElementById('chk-city').value.trim();
+            const pin = document.getElementById('chk-pin').value.trim();
+            const phone = document.getElementById('chk-phone').value.trim();
+            const email = document.getElementById('chk-email').value.trim();
+
+            if (!fName || !lName || !address || !city || !pin || !phone || !email) {
+                Swal.fire({
+                    title: 'Form Incomplete',
+                    text: 'Please make sure to fill out all the delivery address details to guarantee swift shipping.',
+                    icon: 'warning',
+                    confirmButtonColor: '#FF6B8B'
+                });
+                return;
+            }
+
+            if (!/^\d{6}$/.test(pin)) {
+                Swal.fire('Invalid Pincode', 'Please enter a valid 6 digit Indian pincode.', 'error');
+                return;
+            }
+
+            if (!/^[6-9]\d{9}$/.test(phone)) {
+                Swal.fire('Invalid Phone Number', 'Please enter a valid 10 digit Indian mobile number.', 'error');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                Swal.fire('Invalid Email', 'Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Calculations
+            let subtotal = state.cart.reduce((sum, item) => {
+                const p = products.find(x => x.id === item.productId);
+                return sum + (p ? p.price * item.quantity : 0);
+            }, 0);
+            let discount = Math.round(subtotal * (state.appliedDiscountPercentage / 100));
+            let shipping = subtotal >= 999 ? 0 : 99;
+            let total = subtotal - discount + shipping;
+
+            // Generate order details
+            const orderId = "BN-" + Math.floor(1000 + Math.random() * 9000);
+            const itemsSummary = state.cart.map(item => {
+                const p = products.find(x => x.id === item.productId);
+                return p ? `${p.name} (x${item.quantity})` : '';
+            });
+
+            const newOrder = {
+                id: orderId,
+                date: new Date().toISOString().split('T')[0],
+                amount: total,
+                status: "Pending Confirmation",
+                items: itemsSummary,
+                customer: `${fName} ${lName}`,
+                email,
+                phone,
+                address: `${address}, ${city} - ${pin}`,
+                payment: document.querySelector('input[name="payment"]:checked')?.value || 'Razorpay'
+            };
+
+            state.orders.unshift(newOrder);
+            state.cart = []; // Reset Cart!
+            state.appliedDiscountPercentage = 0;
+            state.activeCouponCode = '';
+            saveState();
+
+            Swal.fire({
+                title: '👼 Order Placed Successfully!',
+                html: `Thank you for shopping at BabyNest Store.<br><br><b>Order ID:</b> ${orderId}<br><b>Grand Total:</b> ₹${total}<br><br>Your baby items will be shipped right away!`,
+                icon: 'success',
+                confirmButtonColor: '#FF6B8B'
+            }).then(() => {
+                navigateTo('home');
+            });
+        }
+
+        // ==========================================
+        // OTHER STATIC CONTENT PAGES
+        // ==========================================
+        function buildAboutHTML() {
+            return `
+                <div class="max-w-4xl mx-auto px-4 py-16 page-fade font-nunito leading-relaxed text-slate-600">
+                    <h1 class="text-4xl font-extrabold text-slate-800 mb-6 text-center font-poppins">Our Organic Story</h1>
+                    <p class="text-lg text-slate-500 mb-8 text-center italic">“Everything Your Baby Needs, With Love.”</p>
+                    
+                    <div class="rounded-3xl overflow-hidden mb-10 h-72">
+                        <img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?auto=format&fit=crop&q=80&w=900" class="w-full h-full object-cover">
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4 font-poppins">How We Started</h2>
+                    <p class="mb-6">BabyNest was born in Lucknow in 2021 when three first-generation parents sat together to design sustainable baby products. Distressed by chemical-heavy baby washes and skin irritation caused by regular synthetic fabrics, we took action to build a clean brand that guarantees total comfort and peace of mind for Indian moms and dads.</p>
+
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4 font-poppins">Our Loving Promises</h2>
+                    <ul class="list-disc pl-6 space-y-3 mb-8">
+                        <li><b>Certified Ingredients:</b> Everything you purchase undergoes strict GOTS (Global Organic Textile Standard) audits & independent clinical testing.</li>
+                        <li><b>Eco-Conscious Packaging:</b> We strive to avoid plastics, shifting instead to bamboo pulp and biodegradable starch boxes.</li>
+                        <li><b>Direct Artisan Sourcing:</b> Our wooden rattle ranges are hand-carved directly by small village toy-makers in Karnataka & Rajasthan.</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function buildContactHTML() {
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 page-fade">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 text-center mb-4 font-poppins">Get In Touch With BabyNest</h1>
+                    <p class="text-sm text-slate-400 text-center max-w-md mx-auto mb-10 sm:mb-16">Have queries regarding size, materials, or delivery times? Don’t hesitate, we are ready to assist you.</p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Left form -->
+                        <div class="bg-white border border-babypink-100 rounded-3xl mobile-soft-radius p-5 sm:p-8 shadow-sm">
+                            <h3 class="font-bold text-lg text-slate-800 mb-6 font-poppins">Drop Us A Quick Line</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Name</label>
+                                    <input type="text" id="cnt-name" class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
+                                    <input type="email" id="cnt-email" class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Your Message</label>
+                                    <textarea id="cnt-msg" rows="5" class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-cream-50 focus:outline-none"></textarea>
+                                </div>
+                                <button onclick="submitContact()" class="w-full py-3 rounded-full font-bold bg-babypink-500 hover:bg-babypink-600 text-white shadow-baby transition-all">
+                                    Send Message
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right details and maps -->
+                        <div class="flex flex-col justify-between">
+                            <div class="space-y-6">
+                                <h3 class="font-bold text-lg text-slate-800 font-poppins">Contact Coordinates</h3>
+                                <p class="text-sm text-slate-500 leading-relaxed">Our headquarters is located in Aliganj, Lucknow. Visits can be scheduled by booking prior slots over phone or email.</p>
+                                
+                                <div class="space-y-4 text-sm text-slate-600">
+                                    <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-babypink-500"></i> +91 81127 80010</p>
+                                    <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-skyblue-500"></i> care@babynest.store</p>
+                                    <p class="flex items-center gap-3"><i class="fa-solid fa-clock text-softpurple-500"></i> Mon-Sat: 10:00 AM - 07:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="h-48 rounded-3xl mobile-soft-radius bg-gradient-to-br from-cream-100 via-skyblue-50 to-babypink-50 border border-slate-200 overflow-hidden relative flex items-center justify-center mt-6">
+                                <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(90deg, #cbd5e1 1px, transparent 1px), linear-gradient(#cbd5e1 1px, transparent 1px); background-size: 28px 28px;"></div>
+                                <div class="z-10 text-center bg-white/80 rounded-2xl px-6 py-5 shadow-sm border border-white">
+                                    <i class="fa-solid fa-location-dot text-babypink-500 text-3xl mb-2 animate-bounce"></i>
+                                    <p class="font-bold text-xs text-slate-800">BabyNest Store Headquarters, Lucknow</p>
+                                    <p class="text-[10px] text-slate-500 mt-1">Aliganj pickup desk, appointment only</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitContact() {
+            const name = document.getElementById('cnt-name').value.trim();
+            const email = document.getElementById('cnt-email').value.trim();
+            const message = document.getElementById('cnt-msg').value.trim();
+            if (name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && message.length >= 10) {
+                state.contacts.unshift({ name, email, message, date: new Date().toISOString() });
+                saveState();
+                Swal.fire('Message Sent!', `Thank you ${name}, our customer support desk will reach out in 24 hours.`, 'success');
+                navigateTo('home');
+            } else {
+                Swal.fire('Form Error', 'Please enter your name, valid email, and at least 10 characters in the message.', 'error');
+            }
+        }
+
+        function buildFaqHTML() {
+            return `
+                <div class="max-w-4xl mx-auto px-4 py-16 page-fade font-nunito">
+                    <h1 class="text-4xl font-extrabold text-slate-800 text-center mb-4 font-poppins">Frequently Asked Questions</h1>
+                    <p class="text-sm text-slate-400 text-center max-w-md mx-auto mb-12">Simple, helpful answers regarding orders, products, and baby safety standards.</p>
+
+                    <div class="space-y-4">
+                        <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                            <h3 class="font-bold text-base text-slate-800 mb-2 font-poppins">Are your products absolutely safe for newborns?</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Yes! All BabyNest products are specifically designed with newborns in mind. Our garments use organic GOTS-certified fabrics with nickel-free snaps, and our skincare line is clinically tested by independent pediatric dermatologists.</p>
+                        </div>
+                        <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                            <h3 class="font-bold text-base text-slate-800 mb-2 font-poppins">Do you offer Cash on Delivery (COD)?</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">Absolutely. We offer Cash on Delivery across almost all major pin codes in India. You can select this option directly at the secure checkout step.</p>
+                        </div>
+                        <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm">
+                            <h3 class="font-bold text-base text-slate-800 mb-2 font-poppins">What is your refund policy?</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">We support a simple 7-day hassle-free return and refund cycle on undamaged, unused clothes and accessories. Skincare products are non-returnable due to basic hygiene parameters.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // STATIC LEGAL PAGES
+        function buildPrivacyHTML() {
+            return `<div class="max-w-4xl mx-auto px-4 py-16 page-fade font-nunito leading-relaxed text-slate-500">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-6 font-poppins text-center">Privacy Policy</h1>
+                <p class="mb-4">At BabyNest Store, accessible from babynest.store, protecting parents' personal privacy is one of our primary objectives. This Policy contains types of database logs collected and how we utilize them.</p>
+                <p class="mb-4">We safely encode all personal transmission details including names, contact numbers, and delivery shipping addresses via Industry standard SSL sockets. Your details are never processed for third party promotions.</p>
+            </div>`;
+        }
+
+        function buildRefundHTML() {
+            return `<div class="max-w-4xl mx-auto px-4 py-16 page-fade font-nunito leading-relaxed text-slate-500">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-6 font-poppins text-center">Return & Refund Policy</h1>
+                <p class="mb-4">Thank you for placing your trust inside our baby products range. If you are not completely satisfied with your item quality, we are prepared to resolve your concerns rapidly.</p>
+                <p class="mb-4"><b>Returns:</b> Items can be returned within 7 calendar days of delivery if they are kept unused, in identical original packaging. Pickups are initiated free of charge by our transport network across major Indian regions.</p>
+            </div>`;
+        }
+
+        function buildTermsHTML() {
+            return `<div class="max-w-4xl mx-auto px-4 py-16 page-fade font-nunito leading-relaxed text-slate-500">
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-6 font-poppins text-center">Terms & Conditions</h1>
+                <p class="mb-4">By visiting, checking, or purchasing products on our portal, you accept and comply completely with our regulatory retail business Terms and Conditions.</p>
+                <p class="mb-4">All visual material, product titles, custom photos, logos, and custom code modules displayed are sole proprietary assets of BabyNest Store India.</p>
+            </div>`;
+        }
+
+        // ==========================================
+        // ADMIN PANEL BUILDER
+        // ==========================================
+        function buildAdminHTML() {
+            const tableRows = products.map(p => `
+                <tr class="border-b border-slate-100 text-xs text-slate-600">
+                    <td class="py-3 px-4 font-bold text-slate-800">#${p.id}</td>
+                    <td class="py-3 px-4"><img src="${p.image}" class="w-10 h-10 object-cover rounded-lg"></td>
+                    <td class="py-3 px-4 font-bold max-w-xs truncate">${p.name}</td>
+                    <td class="py-3 px-4 font-semibold text-skyblue-500">${p.category}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800">₹${p.price}</td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <button onclick="showEditProductModal(${p.id})" class="text-skyblue-500 hover:text-skyblue-600 font-bold"><i class="fa-solid fa-pen"></i> Edit</button>
+                            <button onclick="deleteProduct(${p.id})" class="text-red-500 hover:text-red-600 font-bold"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            const ordersRows = state.orders.map(o => `
+                <tr class="border-b border-slate-100 text-xs text-slate-600">
+                    <td class="py-3 px-4 font-bold text-slate-800">${o.id}</td>
+                    <td class="py-3 px-4">${o.date}</td>
+                    <td class="py-3 px-4 truncate max-w-xs">${o.items.join(', ')}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800">₹${o.amount}</td>
+                    <td class="py-3 px-4"><span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full font-bold text-[10px]">${o.status}</span></td>
+                </tr>
+            `).join('');
+
+            return `
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 page-fade">
+                    <div class="flex flex-col sm:flex-row items-center justify-between border-b border-slate-200 pb-6 mb-8 gap-4">
+                        <div>
+                            <h1 class="text-3xl font-extrabold text-slate-800 font-poppins">🛠 Admin Management Dashboard</h1>
+                            <p class="text-xs text-slate-400 mt-1">Add/edit products, check active customer orders & modify pricing models.</p>
+                        </div>
+                        <button onclick="showAddProductModal()" class="px-6 py-3 bg-babypink-500 hover:bg-babypink-600 text-white font-bold rounded-full text-xs shadow-baby">
+                            + Add New Baby Product
+                        </button>
+                    </div>
+
+                    <!-- Summary Stats Rows -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+                        <div class="bg-gradient-to-r from-babypink-50 to-white border border-babypink-100 p-6 rounded-3xl">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Total Sales Revenue</h4>
+                            <p class="text-2xl font-extrabold text-slate-800">₹${state.orders.reduce((sum,o) => sum+o.amount, 0)}</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-skyblue-50 to-white border border-skyblue-100 p-6 rounded-3xl">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Active Products Catalog</h4>
+                            <p class="text-2xl font-extrabold text-slate-800">${products.length}</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-softpurple-50 to-white border border-softpurple-100 p-6 rounded-3xl">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Active Store Orders</h4>
+                            <p class="text-2xl font-extrabold text-slate-800">${state.orders.length}</p>
+                        </div>
+                        <div class="bg-gradient-to-r from-cream-100/50 to-white border border-cream-200 p-6 rounded-3xl">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Registered Promos</h4>
+                            <p class="text-2xl font-extrabold text-slate-800">${Object.keys(state.coupons).length}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Product Management Catalog -->
+                        <div class="lg:col-span-2 bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm overflow-x-auto">
+                            <h3 class="font-bold text-base text-slate-800 mb-4 border-b border-slate-100 pb-3">Active Catalog</h3>
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                                        <th class="py-2 px-4">ID</th>
+                                        <th class="py-2 px-4">Image</th>
+                                        <th class="py-2 px-4">Name</th>
+                                        <th class="py-2 px-4">Category</th>
+                                        <th class="py-2 px-4">Price</th>
+                                        <th class="py-2 px-4">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${tableRows}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Customer Order Ledger -->
+                        <div class="bg-white border border-babypink-100 rounded-3xl p-6 shadow-sm overflow-x-auto">
+                            <h3 class="font-bold text-base text-slate-800 mb-4 border-b border-slate-100 pb-3">Latest Orders</h3>
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-xs uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                                        <th class="py-2 px-4">Order ID</th>
+                                        <th class="py-2 px-4">Date</th>
+                                        <th class="py-2 px-4">Summary</th>
+                                        <th class="py-2 px-4">Amount</th>
+                                        <th class="py-2 px-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${ordersRows}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showAddProductModal() {
+            Swal.fire({
+                title: 'Add New Product',
+                html: `
+                    <div class="space-y-3.5 text-left mt-4 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-500 mb-1">Product Title / Name</label>
+                            <input type="text" id="adm-name" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-500 mb-1">Category</label>
+                                <select id="adm-cat" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                                    <option value="Baby Clothes">Baby Clothes</option>
+                                    <option value="Diapers">Diapers</option>
+                                    <option value="Baby Skincare">Baby Skincare</option>
+                                    <option value="Feeding Bottles">Feeding Bottles</option>
+                                    <option value="Baby Toys">Baby Toys</option>
+                                    <option value="Baby Bedding">Baby Bedding</option>
+                                    <option value="Gift Combos">Gift Combos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-500 mb-1">Price (₹)</label>
+                                <input type="number" id="adm-price" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 mb-1">Image URL</label>
+                            <input type="text" id="adm-img" value="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80&w=600" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 mb-1">Detailed Description</label>
+                            <textarea id="adm-desc" rows="3" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none"></textarea>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: 'Add Product To Database',
+                confirmButtonColor: '#FF6B8B',
+                showCancelButton: true,
+                focusConfirm: false,
+                preConfirm: () => {
+                    const name = document.getElementById('adm-name').value;
+                    const cat = document.getElementById('adm-cat').value;
+                    const price = parseFloat(document.getElementById('adm-price').value);
+                    const img = document.getElementById('adm-img').value;
+                    const desc = document.getElementById('adm-desc').value;
+
+                    if (!name || isNaN(price) || !desc) {
+                        Swal.showValidationMessage('Please fill all critical properties!');
+                        return false;
+                    }
+                    return { name, category: cat, price, image: img, description: desc };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const p = result.value;
+                    p.id = products.length ? Math.max(...products.map(item => item.id)) + 1 : 1;
+                    p.oldPrice = p.price + 200;
+                    p.rating = 4.8;
+                    p.reviewsCount = 1;
+                    p.safetyInfo = "Dermatologist approved standard hypoallergenic formulation.";
+                    p.benefits = "Infused with rich local organic botanical extractions.";
+                    p.variants = ["Standard Size"];
+                    p.isBestSeller = false;
+                    p.isNewArrival = true;
+
+                    products.unshift(p);
+                    saveState();
+                    Swal.fire('Added!', 'New product was added to index successfully!', 'success');
+                    renderView();
+                }
+            });
+        }
+
+        function showEditProductModal(id) {
+            const existing = products.find(p => p.id === id);
+            if (!existing) return;
+
+            Swal.fire({
+                title: 'Edit Product',
+                html: `
+                    <div class="space-y-3.5 text-left mt-4 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-500 mb-1">Product Title / Name</label>
+                            <input type="text" id="edit-name" value="${existing.name.replace(/"/g, '&quot;')}" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-500 mb-1">Category</label>
+                                <select id="edit-cat" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                                    ${['Baby Clothes','Diapers','Baby Skincare','Feeding Bottles','Baby Toys','Baby Bedding','Gift Combos'].map(cat => `<option value="${cat}" ${existing.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-500 mb-1">Price (₹)</label>
+                                <input type="number" id="edit-price" value="${existing.price}" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 mb-1">Image URL</label>
+                            <input type="text" id="edit-img" value="${existing.image}" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 mb-1">Detailed Description</label>
+                            <textarea id="edit-desc" rows="3" class="w-full p-2.5 border rounded-xl bg-slate-50 focus:outline-none">${existing.description}</textarea>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: 'Save Changes',
+                confirmButtonColor: '#FF6B8B',
+                showCancelButton: true,
+                focusConfirm: false,
+                preConfirm: () => {
+                    const name = document.getElementById('edit-name').value.trim();
+                    const category = document.getElementById('edit-cat').value;
+                    const price = parseFloat(document.getElementById('edit-price').value);
+                    const image = document.getElementById('edit-img').value.trim();
+                    const description = document.getElementById('edit-desc').value.trim();
+
+                    if (!name || isNaN(price) || price <= 0 || !image || !description) {
+                        Swal.showValidationMessage('Please fill valid product details.');
+                        return false;
+                    }
+                    return { name, category, price, image, description };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Object.assign(existing, result.value);
+                    existing.oldPrice = Math.max(existing.oldPrice || 0, existing.price + 200);
+                    saveState();
+                    Swal.fire('Saved!', 'Product details were updated.', 'success');
+                    renderView();
+                }
+            });
+        }
+
+        function deleteProduct(id) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Removing this baby item is permanent and clears current indexes.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    products = products.filter(p => p.id !== id);
+                    state.cart = state.cart.filter(item => item.productId !== id);
+                    state.wishlist = state.wishlist.filter(productId => productId !== id);
+                    saveState();
+                    Swal.fire('Deleted!', 'Product removed from stock.', 'success');
+                    renderView();
+                }
+            });
+        }
+
+        function showLoginModal() {
+            Swal.fire({
+                title: state.customer ? 'My BabyNest Account' : 'Login / Sign Up',
+                html: `
+                    <div class="space-y-3 text-left text-xs mt-4">
+                        <input type="text" id="login-name" value="${state.customer?.name || ''}" placeholder="Full name" class="w-full p-3 border rounded-xl bg-slate-50 focus:outline-none">
+                        <input type="email" id="login-email" value="${state.customer?.email || ''}" placeholder="Email address" class="w-full p-3 border rounded-xl bg-slate-50 focus:outline-none">
+                        <input type="tel" id="login-phone" value="${state.customer?.phone || ''}" placeholder="10 digit mobile number" class="w-full p-3 border rounded-xl bg-slate-50 focus:outline-none">
+                        <p class="text-slate-400 leading-relaxed">Demo account saves locally in this browser for faster checkout and order support.</p>
+                    </div>
+                `,
+                confirmButtonText: 'Save Account',
+                confirmButtonColor: '#FF6B8B',
+                showCancelButton: true,
+                preConfirm: () => {
+                    const name = document.getElementById('login-name').value.trim();
+                    const email = document.getElementById('login-email').value.trim();
+                    const phone = document.getElementById('login-phone').value.trim();
+                    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[6-9]\d{9}$/.test(phone)) {
+                        Swal.showValidationMessage('Enter name, valid email, and valid Indian mobile number.');
+                        return false;
+                    }
+                    return { name, email, phone };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    state.customer = result.value;
+                    saveState();
+                    Swal.fire('Account Saved', 'Your BabyNest demo profile is ready.', 'success');
+                }
+            });
+        }
+
+        function showTrackOrderModal() {
+            Swal.fire({
+                title: 'Track Order',
+                html: `
+                    <div class="text-left text-xs mt-4">
+                        <label class="block font-bold text-slate-500 mb-1">Order ID</label>
+                        <input type="text" id="track-id" placeholder="Example: BN-4501" class="w-full p-3 border rounded-xl bg-slate-50 focus:outline-none uppercase">
+                        <p class="text-slate-400 mt-3">Recent demo orders and checkout orders can be tracked here.</p>
+                    </div>
+                `,
+                confirmButtonText: 'Track',
+                confirmButtonColor: '#FF6B8B',
+                showCancelButton: true,
+                preConfirm: () => {
+                    const orderId = document.getElementById('track-id').value.trim().toUpperCase();
+                    const order = state.orders.find(o => o.id.toUpperCase() === orderId);
+                    if (!order) {
+                        Swal.showValidationMessage('Order not found. Try BN-4501 or your latest checkout order ID.');
+                        return false;
+                    }
+                    return order;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const order = result.value;
+                    Swal.fire({
+                        title: `Order ${order.id}`,
+                        html: `<div class="text-left text-sm leading-relaxed"><b>Status:</b> ${order.status}<br><b>Date:</b> ${order.date}<br><b>Amount:</b> ₹${order.amount}<br><b>Items:</b> ${order.items.join(', ')}</div>`,
+                        icon: 'info',
+                        confirmButtonColor: '#FF6B8B'
+                    });
+                }
+            });
+        }
+
+        function subscribeNewsletter() {
+            const input = document.getElementById('newsletter-email');
+            const email = input.value.trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                Swal.fire('Invalid Email', 'Please enter a valid email address for baby care updates.', 'error');
+                return;
+            }
+            if (!state.subscribers.includes(email)) {
+                state.subscribers.push(email);
+                saveState();
+            }
+            input.value = '';
+            Swal.fire('Subscribed!', 'Your WELCOME15 code is ready for checkout.', 'success');
+        }
+
+        // ==========================================
+        // WISHLIST & CART ACTION FUNCTIONS
+        // ==========================================
+        function toggleWishlist(prodId, event) {
+            if (event) event.stopPropagation(); // Avoid triggering route changes
+            const index = state.wishlist.indexOf(prodId);
+            if (index > -1) {
+                state.wishlist.splice(index, 1);
+                Swal.fire({
+                    title: 'Removed from Wishlist',
+                    text: 'The item has been successfully removed from your favorites list.',
+                    icon: 'success',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            } else {
+                state.wishlist.push(prodId);
+                Swal.fire({
+                    title: 'Added to Wishlist!',
+                    text: 'You can access this product easily under your profile layout.',
+                    icon: 'success',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            }
+            saveState();
+            renderView();
+        }
+
+        function addToCart(prodId, triggerNotification = true, customQty = 1) {
+            const qty = Math.max(1, parseInt(customQty) || 1);
+            const item = state.cart.find(x => x.productId === prodId);
+            if (item) {
+                item.quantity += qty;
+            } else {
+                state.cart.push({ productId: prodId, quantity: qty });
+            }
+            saveState();
+            if (triggerNotification) {
+                Swal.fire({
+                    title: 'Added to Basket!',
+                    text: 'The selected organic item has been packed into your shopping cart.',
+                    icon: 'success',
+                    showCancelButton: true,
+                    confirmButtonColor: '#FF6B8B',
+                    confirmButtonText: 'Go to Cart',
+                    cancelButtonText: 'Continue Shopping'
+                }).then((res) => {
+                    if (res.isConfirmed) {
+                        navigateTo('cart');
+                    }
+                });
+            }
+            renderView();
+        }
+
+        function buyNow(prodId, customQty = 1) {
+            addToCart(prodId, false, customQty);
+            navigateTo('cart');
+        }
+    </script>
+</body>
+</html>

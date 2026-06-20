@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyNest Admin Dashboard</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        babypink: { 50: '#FFF0F3', 100: '#FFDEE4', 500: '#FF6B8B', 600: '#E04F6E' },
+                        skyblue: { 50: '#F0F7FF', 100: '#E0EFFF', 500: '#4A90E2' },
+                        cream: { 50: '#FFFDF9', 100: '#FFF9EE' }
+                    },
+                    fontFamily: {
+                        nunito: ['Nunito', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #FFFDF9; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        .tab-active { background: #FF6B8B; color: white; border-color: #FF6B8B; }
+        @media (max-width: 640px) {
+            .admin-scroll-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: .25rem; }
+            .admin-scroll-tabs::-webkit-scrollbar { display: none; }
+            .admin-scroll-tabs { -ms-overflow-style: none; scrollbar-width: none; }
+            .admin-tab { flex: 0 0 auto; }
+            .admin-table-wrap { margin-left: -1rem; margin-right: -1rem; padding-left: 1rem; padding-right: 1rem; }
+            .admin-modal { border-radius: 1rem !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+    <section id="loginScreen" class="min-h-screen flex items-center justify-center px-4 py-10 bg-gradient-to-br from-babypink-50 via-cream-50 to-skyblue-50">
+        <form onsubmit="adminLogin(event)" class="w-full max-w-md bg-white border border-babypink-100 rounded-2xl p-6 sm:p-8 shadow-xl">
+            <div class="text-center mb-7">
+                <div class="w-16 h-16 rounded-full bg-babypink-100 border border-babypink-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-lock text-babypink-500 text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900">Admin Login</h1>
+                <p class="text-sm text-slate-400 mt-2">BabyNest dashboard access</p>
+            </div>
+            <div class="space-y-4">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Admin ID
+                    <input id="adminUser" autocomplete="username" required class="mt-2 w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500" placeholder="Enter admin ID">
+                </label>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Password
+                    <input id="adminPass" type="password" autocomplete="current-password" required class="mt-2 w-full px-4 py-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500" placeholder="Enter password">
+                </label>
+                <p id="loginError" class="hidden text-sm font-bold text-red-500">Wrong admin ID or password.</p>
+                <button class="w-full py-3.5 rounded-full bg-babypink-500 text-white font-extrabold hover:bg-babypink-600">
+                    Login To Dashboard
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <div id="adminApp" class="hidden">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-babypink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 sm:h-20 py-3 sm:py-0 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-babypink-100 border border-babypink-100 flex items-center justify-center">
+                    <i class="fa-solid fa-baby-carriage text-babypink-500 text-lg sm:text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-base sm:text-xl font-extrabold text-slate-800 leading-none">BabyNest Admin</p>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-1">Store Control Panel</p>
+                </div>
+            </a>
+            <div class="flex items-center gap-3">
+                <button onclick="exportData()" class="hidden sm:inline-flex px-4 py-2 rounded-full border border-slate-200 text-xs font-extrabold hover:border-babypink-300">
+                    <i class="fa-solid fa-download mr-2 text-skyblue-500"></i>Export
+                </button>
+                <button onclick="adminLogout()" class="hidden sm:inline-flex px-4 py-2 rounded-full border border-slate-200 text-xs font-extrabold hover:border-red-200 hover:text-red-500">
+                    <i class="fa-solid fa-right-from-bracket mr-2"></i>Logout
+                </button>
+                <a href="index.html" class="px-4 py-2 rounded-full bg-babypink-500 text-white text-xs font-extrabold hover:bg-babypink-600">
+                    <i class="fa-solid fa-store mr-2"></i>Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <section class="mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+                <div>
+                    <p class="text-xs font-extrabold text-babypink-500 uppercase tracking-widest mb-2">Overview</p>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Manage BabyNest Store</h1>
+                    <p class="text-sm text-slate-500 mt-2 max-w-2xl">Products, orders, customer messages, and newsletter leads are saved locally for this static demo.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="showProductForm()" class="px-5 py-3 rounded-full bg-slate-900 text-white text-xs font-extrabold hover:bg-slate-800">
+                        <i class="fa-solid fa-plus mr-2"></i>Add Product
+                    </button>
+                    <button onclick="resetDemoData()" class="px-5 py-3 rounded-full border border-red-200 text-red-500 text-xs font-extrabold hover:bg-red-50">
+                        <i class="fa-solid fa-rotate-left mr-2"></i>Reset Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></section>
+
+        <section class="bg-white border border-babypink-100 rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex gap-2 admin-scroll-tabs w-full sm:w-auto">
+                    <button data-tab="products" onclick="setTab('products')" class="admin-tab px-4 py-2 rounded-full border border-slate-200 text-xs font-extrabold tab-active">Products</button>
+                    <button data-tab="orders" onclick="setTab('orders')" class="admin-tab px-4 py-2 rounded-full border border-slate-200 text-xs font-extrabold">Orders</button>
+                    <button data-tab="contacts" onclick="setTab('contacts')" class="admin-tab px-4 py-2 rounded-full border border-slate-200 text-xs font-extrabold">Messages</button>
+                    <button data-tab="subscribers" onclick="setTab('subscribers')" class="admin-tab px-4 py-2 rounded-full border border-slate-200 text-xs font-extrabold">Subscribers</button>
+                </div>
+                <label class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-search absolute left-4 top-3 text-slate-400 text-sm"></i>
+                    <input id="searchInput" oninput="renderActiveTab()" type="search" placeholder="Search admin data..." class="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-200 bg-cream-50 text-sm focus:outline-none focus:border-babypink-500">
+                </label>
+            </div>
+            <div id="panel" class="p-4 overflow-x-auto admin-table-wrap"></div>
+        </section>
+    </main>
+
+    <div id="modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 px-4 py-8 overflow-y-auto">
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl admin-modal shadow-2xl border border-babypink-100">
+            <form id="productForm" onsubmit="saveProduct(event)" class="p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <h2 id="modalTitle" class="text-xl font-extrabold text-slate-900">Add Product</h2>
+                    <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <input type="hidden" id="productId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="sm:col-span-2 text-xs font-bold text-slate-500">Product Name
+                        <input id="name" required class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500">
+                    </label>
+                    <label class="text-xs font-bold text-slate-500">Category
+                        <select id="category" class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500">
+                            <option>Baby Clothes</option>
+                            <option>Diapers</option>
+                            <option>Baby Skincare</option>
+                            <option>Feeding Bottles</option>
+                            <option>Baby Toys</option>
+                            <option>Baby Bedding</option>
+                            <option>Gift Combos</option>
+                        </select>
+                    </label>
+                    <label class="text-xs font-bold text-slate-500">Price
+                        <input id="price" type="number" min="1" required class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500">
+                    </label>
+                    <label class="text-xs font-bold text-slate-500">Old Price
+                        <input id="oldPrice" type="number" min="1" required class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500">
+                    </label>
+                    <label class="text-xs font-bold text-slate-500">Image URL
+                        <input id="image" required class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500">
+                    </label>
+                    <label class="sm:col-span-2 text-xs font-bold text-slate-500">Description
+                        <textarea id="description" rows="3" required class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500"></textarea>
+                    </label>
+                    <label class="sm:col-span-2 text-xs font-bold text-slate-500">Variants, comma separated
+                        <input id="variants" class="mt-1 w-full p-3 rounded-xl border border-slate-200 bg-cream-50 focus:outline-none focus:border-babypink-500">
+                    </label>
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-600">
+                        <input id="isBestSeller" type="checkbox" class="accent-babypink-500"> Bestseller
+                    </label>
+                    <label class="flex items-center gap-2 text-sm font-bold text-slate-600">
+                        <input id="isNewArrival" type="checkbox" class="accent-babypink-500"> New Arrival
+                    </label>
+                </div>
+                <div class="mt-6 flex flex-col sm:flex-row sm:justify-end gap-3">
+                    <button type="button" onclick="closeModal()" class="w-full sm:w-auto px-5 py-3 rounded-full border border-slate-200 text-xs font-extrabold">Cancel</button>
+                    <button class="w-full sm:w-auto px-5 py-3 rounded-full bg-babypink-500 text-white text-xs font-extrabold hover:bg-babypink-600">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        const ADMIN_ID = 'admin';
+        const ADMIN_PASSWORD = '8112780010';
+
+        const defaultProducts = [
+            { id: 1, name: "Ultra-Soft Organic Cotton Onesies (Set of 3)", category: "Baby Clothes", price: 799, oldPrice: 1299, rating: 4.8, reviewsCount: 142, image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600", description: "Crafted from 100% GOTS-certified organic cotton.", safetyInfo: "Hypoallergenic and dermatologist approved.", benefits: "Breathable knit.", isBestSeller: true, isNewArrival: false, isCombo: false, variants: ["Newborn", "0-3 Months"] },
+            { id: 2, name: "Biodegradable Bamboo Wet Diapers (Pack of 60)", category: "Diapers", price: 899, oldPrice: 1099, rating: 4.9, reviewsCount: 231, image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=600", description: "Eco-friendly diapers with wetness indicator.", safetyInfo: "Fragrance-free and chlorine-free.", benefits: "Prevents diaper rash.", isBestSeller: true, isNewArrival: false, isCombo: false, variants: ["S", "M", "L"] }
+        ];
+
+        const state = {
+            activeTab: 'products',
+            products: read('babynest_products', defaultProducts),
+            orders: read('babynest_orders', [
+                { id: "BN-4501", date: "2024-03-24", amount: 1299, status: "Delivered", items: ["Eco Diapers x1"] },
+                { id: "BN-4502", date: "2024-03-25", amount: 799, status: "In Transit", items: ["Organic Onesies x1"] }
+            ]),
+            contacts: read('babynest_contacts', []),
+            subscribers: read('babynest_subscribers', [])
+        };
+
+        function read(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function persist() {
+            localStorage.setItem('babynest_products', JSON.stringify(state.products));
+            localStorage.setItem('babynest_orders', JSON.stringify(state.orders));
+            localStorage.setItem('babynest_contacts', JSON.stringify(state.contacts));
+            localStorage.setItem('babynest_subscribers', JSON.stringify(state.subscribers));
+        }
+
+        function money(value) {
+            return `₹${Number(value || 0).toLocaleString('en-IN')}`;
+        }
+
+        function query() {
+            return document.getElementById('searchInput').value.trim().toLowerCase();
+        }
+
+        function renderStats() {
+            const revenue = state.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
+            const cards = [
+                ['Total Products', state.products.length, 'fa-boxes-stacked', 'text-babypink-500'],
+                ['Order Revenue', money(revenue), 'fa-indian-rupee-sign', 'text-emerald-500'],
+                ['Customer Messages', state.contacts.length, 'fa-envelope-open-text', 'text-skyblue-500'],
+                ['Subscribers', state.subscribers.length, 'fa-users', 'text-purple-500']
+            ];
+            document.getElementById('stats').innerHTML = cards.map(([label, value, icon, color]) => `
+                <div class="bg-white border border-babypink-100 rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-full bg-cream-100 flex items-center justify-center mb-4">
+                        <i class="fa-solid ${icon} ${color}"></i>
+                    </div>
+                    <p class="text-xs font-extrabold text-slate-400 uppercase tracking-widest">${label}</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">${value}</p>
+                </div>
+            `).join('');
+        }
+
+        function setTab(tab) {
+            state.activeTab = tab;
+            document.querySelectorAll('.admin-tab').forEach(button => {
+                button.classList.toggle('tab-active', button.dataset.tab === tab);
+            });
+            renderActiveTab();
+        }
+
+        function renderActiveTab() {
+            renderStats();
+            if (state.activeTab === 'products') renderProducts();
+            if (state.activeTab === 'orders') renderOrders();
+            if (state.activeTab === 'contacts') renderContacts();
+            if (state.activeTab === 'subscribers') renderSubscribers();
+        }
+
+        function renderProducts() {
+            const term = query();
+            const rows = state.products
+                .filter(product => `${product.name} ${product.category}`.toLowerCase().includes(term))
+                .map(product => `
+                    <tr class="border-b border-slate-100 text-sm">
+                        <td class="py-3 pr-4"><img src="${product.image}" alt="${product.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-100"></td>
+                        <td class="py-3 pr-4 min-w-72">
+                            <p class="font-extrabold text-slate-900">${product.name}</p>
+                            <p class="text-xs text-skyblue-500 font-bold">${product.category}</p>
+                        </td>
+                        <td class="py-3 pr-4 font-extrabold">${money(product.price)}</td>
+                        <td class="py-3 pr-4 text-slate-400 line-through">${money(product.oldPrice)}</td>
+                        <td class="py-3 pr-4">
+                            <span class="px-2 py-1 rounded-full text-[10px] font-extrabold ${product.isBestSeller ? 'bg-yellow-100 text-yellow-700' : 'bg-slate-100 text-slate-500'}">Bestseller</span>
+                            <span class="px-2 py-1 rounded-full text-[10px] font-extrabold ${product.isNewArrival ? 'bg-skyblue-100 text-skyblue-500' : 'bg-slate-100 text-slate-500'}">New</span>
+                        </td>
+                        <td class="py-3 text-right min-w-40">
+                            <button onclick="showProductForm(${product.id})" class="px-3 py-2 rounded-full border border-slate-200 text-xs font-extrabold hover:border-skyblue-500">Edit</button>
+                            <button onclick="deleteProduct(${product.id})" class="px-3 py-2 rounded-full border border-red-200 text-red-500 text-xs font-extrabold hover:bg-red-50">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            document.getElementById('panel').innerHTML = table(['Image', 'Product', 'Price', 'Old Price', 'Tags', 'Actions'], rows, 'No products found.');
+        }
+
+        function renderOrders() {
+            const term = query();
+            const rows = state.orders
+                .filter(order => `${order.id} ${order.status} ${(order.items || []).join(' ')}`.toLowerCase().includes(term))
+                .map(order => `
+                    <tr class="border-b border-slate-100 text-sm">
+                        <td class="py-3 pr-4 font-extrabold text-slate-900">${order.id}</td>
+                        <td class="py-3 pr-4">${order.date || '-'}</td>
+                        <td class="py-3 pr-4 min-w-80">${(order.items || []).join(', ') || '-'}</td>
+                        <td class="py-3 pr-4 font-extrabold">${money(order.amount)}</td>
+                        <td class="py-3 pr-4">
+                            <select onchange="updateOrderStatus('${order.id}', this.value)" class="p-2 rounded-xl border border-slate-200 bg-cream-50 text-xs font-bold">
+                                ${['Pending Confirmation','Packed','In Transit','Delivered','Cancelled'].map(status => `<option ${order.status === status ? 'selected' : ''}>${status}</option>`).join('')}
+                            </select>
+                        </td>
+                    </tr>
+                `).join('');
+            document.getElementById('panel').innerHTML = table(['Order ID', 'Date', 'Items', 'Amount', 'Status'], rows, 'No orders yet.');
+        }
+
+        function renderContacts() {
+            const term = query();
+            const rows = state.contacts
+                .filter(item => `${item.name} ${item.email} ${item.message}`.toLowerCase().includes(term))
+                .map(item => `
+                    <tr class="border-b border-slate-100 text-sm">
+                        <td class="py-3 pr-4 font-extrabold text-slate-900">${item.name}</td>
+                        <td class="py-3 pr-4">${item.email}</td>
+                        <td class="py-3 pr-4 min-w-96">${item.message}</td>
+                        <td class="py-3 text-right"><button onclick="deleteContact('${item.date}')" class="text-red-500 text-xs font-extrabold">Delete</button></td>
+                    </tr>
+                `).join('');
+            document.getElementById('panel').innerHTML = table(['Name', 'Email', 'Message', 'Action'], rows, 'No messages yet.');
+        }
+
+        function renderSubscribers() {
+            const term = query();
+            const rows = state.subscribers
+                .filter(email => email.toLowerCase().includes(term))
+                .map(email => `
+                    <tr class="border-b border-slate-100 text-sm">
+                        <td class="py-3 pr-4 font-extrabold text-slate-900">${email}</td>
+                        <td class="py-3 text-right"><button onclick="deleteSubscriber('${email}')" class="text-red-500 text-xs font-extrabold">Delete</button></td>
+                    </tr>
+                `).join('');
+            document.getElementById('panel').innerHTML = table(['Email', 'Action'], rows, 'No subscribers yet.');
+        }
+
+        function table(headers, rows, emptyMessage) {
+            if (!rows) return `<div class="py-16 text-center text-slate-400 font-bold">${emptyMessage}</div>`;
+            return `
+                <table class="w-full text-left">
+                    <thead><tr class="text-[11px] uppercase tracking-widest text-slate-400 border-b border-slate-100">${headers.map(header => `<th class="py-3 pr-4">${header}</th>`).join('')}</tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        function showProductForm(id) {
+            const product = state.products.find(item => item.id === id);
+            document.getElementById('modalTitle').textContent = product ? 'Edit Product' : 'Add Product';
+            document.getElementById('productId').value = product?.id || '';
+            document.getElementById('name').value = product?.name || '';
+            document.getElementById('category').value = product?.category || 'Baby Clothes';
+            document.getElementById('price').value = product?.price || '';
+            document.getElementById('oldPrice').value = product?.oldPrice || '';
+            document.getElementById('image').value = product?.image || 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&q=80&w=600';
+            document.getElementById('description').value = product?.description || '';
+            document.getElementById('variants').value = (product?.variants || ['Standard Size']).join(', ');
+            document.getElementById('isBestSeller').checked = Boolean(product?.isBestSeller);
+            document.getElementById('isNewArrival').checked = Boolean(product?.isNewArrival);
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            const id = Number(document.getElementById('productId').value);
+            const payload = {
+                id: id || nextProductId(),
+                name: document.getElementById('name').value.trim(),
+                category: document.getElementById('category').value,
+                price: Number(document.getElementById('price').value),
+                oldPrice: Number(document.getElementById('oldPrice').value),
+                image: document.getElementById('image').value.trim(),
+                description: document.getElementById('description').value.trim(),
+                safetyInfo: "Dermatologist approved and child-safe materials.",
+                benefits: "Designed for comfort, care, and everyday use.",
+                rating: 4.8,
+                reviewsCount: 1,
+                isBestSeller: document.getElementById('isBestSeller').checked,
+                isNewArrival: document.getElementById('isNewArrival').checked,
+                isCombo: document.getElementById('category').value === 'Gift Combos',
+                variants: document.getElementById('variants').value.split(',').map(item => item.trim()).filter(Boolean)
+            };
+            if (payload.oldPrice < payload.price) payload.oldPrice = payload.price;
+            const index = state.products.findIndex(item => item.id === id);
+            if (index >= 0) state.products[index] = { ...state.products[index], ...payload };
+            else state.products.unshift(payload);
+            persist();
+            closeModal();
+            renderActiveTab();
+        }
+
+        function nextProductId() {
+            return state.products.length ? Math.max(...state.products.map(product => product.id)) + 1 : 1;
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('Delete this product?')) return;
+            state.products = state.products.filter(product => product.id !== id);
+            const cart = read('babynest_cart', []).filter(item => item.productId !== id);
+            const wishlist = read('babynest_wishlist', []).filter(productId => productId !== id);
+            localStorage.setItem('babynest_cart', JSON.stringify(cart));
+            localStorage.setItem('babynest_wishlist', JSON.stringify(wishlist));
+            persist();
+            renderActiveTab();
+        }
+
+        function updateOrderStatus(id, status) {
+            const order = state.orders.find(item => item.id === id);
+            if (order) order.status = status;
+            persist();
+            renderStats();
+        }
+
+        function deleteContact(date) {
+            state.contacts = state.contacts.filter(item => item.date !== date);
+            persist();
+            renderActiveTab();
+        }
+
+        function deleteSubscriber(email) {
+            state.subscribers = state.subscribers.filter(item => item !== email);
+            persist();
+            renderActiveTab();
+        }
+
+        function resetDemoData() {
+            if (!confirm('Reset products, orders, contacts, and subscribers demo data?')) return;
+            state.products = JSON.parse(JSON.stringify(defaultProducts));
+            state.orders = [];
+            state.contacts = [];
+            state.subscribers = [];
+            persist();
+            renderActiveTab();
+        }
+
+        function exportData() {
+            const data = JSON.stringify({
+                products: state.products,
+                orders: state.orders,
+                contacts: state.contacts,
+                subscribers: state.subscribers
+            }, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `babynest-admin-export-${new Date().toISOString().slice(0, 10)}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function adminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            if (user === ADMIN_ID && pass === ADMIN_PASSWORD) {
+                sessionStorage.setItem('babynest_admin_logged_in', 'yes');
+                showAdminApp();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function adminLogout() {
+            sessionStorage.removeItem('babynest_admin_logged_in');
+            document.getElementById('adminApp').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('adminPass').value = '';
+        }
+
+        function showAdminApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('adminApp').classList.remove('hidden');
+            renderActiveTab();
+        }
+
+        if (sessionStorage.getItem('babynest_admin_logged_in') === 'yes') {
+            showAdminApp();
+        }
+    </script>
+</body>
+</html>
